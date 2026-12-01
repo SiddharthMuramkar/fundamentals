@@ -1,0 +1,121 @@
+lesson: 6
+title: "The Time Value of Money"
+steps:
+  - id: s06-dollar-today
+    title: "$100 today or $110 next year?"
+    type: hook
+    slides: ["6.1"]
+    objective: "Commit to a choice between money now and more money later, and notice what drove it."
+    seed: >-
+      Ask the learner to choose, then ask what would change their answer: high
+      inflation, a shaky payer, an urgent need for cash now.
+
+  - id: s06-three-reasons
+    title: "Three reasons, one discount rate"
+    type: concept
+    slides: ["6.1", "6.2"]
+    objective: "Explain how consumption preference, inflation and risk combine into a discount rate that is also an opportunity cost."
+    seed: >-
+      Map each reason to a piece of the discount rate, then introduce discounting
+      and compounding as two directions on the same road.
+
+  - id: s06-pv-principles
+    title: "Present value principles and timelines"
+    type: concept
+    slides: ["6.3", "6.4"]
+    objective: "Bring cash flows to a common point in time before comparing them, and draw them on a timeline."
+    seed: >-
+      Show why adding $100 today and $100 in year 4 is meaningless until both sit at
+      the same date. Use the timeline as the core visual for the rest of the
+      Lesson.
+    widget: timeline-pv
+
+  - id: s06-simple-cash-flows
+    title: "Five cash flow types, starting with the simple one"
+    type: example
+    slides: ["6.5", "6.6"]
+    objective: "Name the five cash flow types and compute the PV and FV of a single cash flow."
+    seed: >-
+      List the five types as the toolkit, then work one simple cash flow both ways
+      (discount it back, compound it forward) on the timeline.
+    widget: timeline-pv
+
+  - id: s06-compounding
+    title: "The power and frequency of compounding"
+    type: interactive
+    slides: ["6.7", "6.8"]
+    objective: "See how long horizons magnify growth and discounting, and convert a stated rate to an effective annual rate."
+    seed: >-
+      First let the learner run a 10-year forecast at a hot growth rate and discount
+      a terminal value. Then switch compounding from annual to continuous and watch
+      10% become 10.52%.
+    widget: compounding-explorer
+
+  - id: s06-quiz-basics
+    title: "Check: discounting basics"
+    type: quiz
+    slides: ["6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8"]
+    objective: "Confirm the learner can discount and compound a single cash flow and convert to an effective rate."
+    seed: >-
+      Include one PV calculation, one effective annual rate calculation, and one
+      conceptual item on what pushes a discount rate up.
+    widget: quiz
+
+  - id: s06-annuities
+    title: "Annuities"
+    type: concept
+    slides: ["6.9", "6.10"]
+    objective: "Value an annuity both by discounting each payment and with the shortcut formula."
+    seed: >-
+      Build the PV of $1,000 a year for 5 years at 10% payment by payment, then show
+      that the shortcut gives the same $3,791.
+    widget: annuity-calc
+
+  - id: s06-growing-annuity
+    title: "Growing annuities"
+    type: interactive
+    slides: ["6.11", "6.12"]
+    objective: "Value a growing annuity and explain the special case where g equals r."
+    seed: >-
+      Let the learner move the growth rate toward the discount rate and watch the
+      formula approach the case where PV is just the nominal sum.
+    widget: annuity-calc
+
+  - id: s06-perpetuities
+    title: "Perpetuities and growing perpetuities"
+    type: concept
+    slides: ["6.13", "6.14"]
+    objective: "Value constant and growing perpetuities and explain why g must stay below r."
+    seed: >-
+      Present 'forever' as a simplification, not a literal claim. Show A/r and
+      CF1/(r−g), and why the value explodes as g nears r.
+    widget: annuity-calc
+
+  - id: s06-combining
+    title: "Real assets are combinations"
+    type: example
+    slides: ["6.5"]
+    objective: "Decompose a bond and a stock into combinations of the five cash flow types."
+    seed: >-
+      A bond is an annuity plus a simple cash flow; a stock is a growing annuity
+      plus a growing perpetuity. This sets up Lessons 7 and 8 directly.
+    widget: annuity-calc
+
+  - id: s06-quiz-annuities
+    title: "Check: annuities and perpetuities"
+    type: quiz
+    slides: ["6.9", "6.10", "6.11", "6.12", "6.13", "6.14"]
+    objective: "Confirm the learner can pick the right formula and value each cash flow type."
+    seed: >-
+      Describe cash flows in words (a pension, a lease, an endowment) and ask the
+      learner to identify the type and compute its PV.
+    widget: quiz
+
+  - id: s06-recap
+    title: "Recap: the five-tool kit"
+    type: recap
+    slides: ["6.3", "6.5"]
+    objective: "Restate the present value principles and the five cash flow types with their formulas."
+    seed: >-
+      Recap as a one-screen cheat sheet and preview Lesson 7, where these tools
+      price a bond.

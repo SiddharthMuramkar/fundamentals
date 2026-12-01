@@ -1,0 +1,113 @@
+lesson: 11
+title: "Interest Rates"
+steps:
+  - id: s11-who-sets-rates
+    title: "Does the Fed set your mortgage rate?"
+    type: hook
+    slides: ["11.6"]
+    objective: "Question the common belief that central banks set interest rates."
+    seed: >-
+      Ask the learner who decides the rate on a 30-year mortgage or a 10-year
+      Treasury, and hold their answer until the central bank Step.
+
+  - id: s11-basics
+    title: "Interest rates: the basics"
+    type: concept
+    slides: ["11.1"]
+    objective: "Classify rates as market-determined, market-influenced, entity-set or negotiated."
+    seed: >-
+      Sort familiar rates (a savings deposit, a mortgage, a credit card, a
+      Treasury) into the four groups, and focus on the market-determined ones.
+
+  - id: s11-treasury-history
+    title: "A century of Treasury rates, and TIPS"
+    type: interactive
+    slides: ["11.2", "11.3"]
+    objective: "Read the history of US short and long rates, and use TIPS as a measure of the real rate."
+    seed: >-
+      Let the learner explore the 1928–2019 curve (the 1981 peak, near zero after
+      2008), then overlay TIPS against the T-Bond. The gap is market-implied
+      inflation.
+    widget: chart-explorer
+
+  - id: s11-fisher
+    title: "The Fisher equation and an intrinsic risk-free rate"
+    type: interactive
+    slides: ["11.4", "11.5"]
+    objective: "Build a nominal rate from the real rate plus expected inflation, and compare the actual T-Bond with the intrinsic rate."
+    seed: >-
+      Let the learner set expected inflation and real growth to produce a nominal
+      rate (including a negative one), then compare with the decade table of the
+      T-Bond against inflation plus real GDP growth.
+    widget: fisher-calc
+
+  - id: s11-quiz-basics
+    title: "Check: what makes up a rate"
+    type: quiz
+    slides: ["11.1", "11.2", "11.3", "11.4", "11.5"]
+    objective: "Confirm the learner can apply the Fisher equation and read the TIPS gap."
+    seed: >-
+      Include one Fisher calculation and one item interpreting a TIPS yield of −0.7%.
+    widget: quiz
+
+  - id: s11-central-banks
+    title: "Central banks, the Fed effect and QE"
+    type: concept
+    slides: ["11.6", "11.7", "11.8"]
+    objective: "Explain how much central banks actually set, measure the Fed effect, and summarise quantitative easing and its critics."
+    seed: >-
+      The Fed sets few rates; its power comes from perception. Fed effect = T-Bond
+      rate − intrinsic rate. Cover QE and backstops after 2008 and the moral-hazard
+      critique. Return to the hook.
+    widget: chart-explorer
+
+  - id: s11-yield-curve
+    title: "The yield curve"
+    type: interactive
+    slides: ["11.9", "11.10", "11.11"]
+    objective: "Read a yield curve's slope, track how US curves changed from 2009 to 2018, and explain the maturity premium."
+    seed: >-
+      Let the learner scrub through the start-of-year curves and label each one
+      upward, flat or inverted. The maturity premium explains the usual upward
+      tilt.
+    widget: yield-curve
+
+  - id: s11-inversion-blip
+    title: "The December 2018 inversion blip"
+    type: example
+    slides: ["11.12", "11.13"]
+    objective: "Spot a partial inversion and link inversions to Fed Funds hikes."
+    seed: >-
+      Find where the 5-year dips below the 2- and 3-year on the 12/4/2018 curve, then
+      explain inversions as rising short rates driven by the Fed.
+    widget: yield-curve
+
+  - id: s11-recession-predictor
+    title: "Do inverted curves predict recessions?"
+    type: interactive
+    slides: ["11.14", "11.15", "11.16", "11.17"]
+    objective: "Evaluate the yield curve as a recession predictor using correlations rather than anecdotes."
+    seed: >-
+      Start with the striking chart of term spreads against recessions, then push to
+      the fuller test: slope against growth as continuous variables. Let the learner
+      explore the correlation table, including the reversal in 2008–2018.
+    widget: chart-explorer
+
+  - id: s11-quiz-curves
+    title: "Check: central banks and curves"
+    type: quiz
+    slides: ["11.6", "11.7", "11.8", "11.9", "11.10", "11.11", "11.12", "11.13", "11.14", "11.15", "11.16", "11.17"]
+    objective: "Confirm the learner can compute a Fed effect, read a curve's shape and critique the recession signal."
+    seed: >-
+      Include one curve-reading item, one Fed effect calculation, and one critique
+      item on predictive power.
+    widget: quiz
+
+  - id: s11-recap
+    title: "Recap: what moves rates"
+    type: recap
+    slides: ["11.4", "11.6", "11.9"]
+    objective: "Restate the Fisher equation, the limits of central bank power, and what yield curves do and don't tell us."
+    seed: >-
+      Recap and preview Lesson 12: different currencies, different inflation,
+      different rates.
