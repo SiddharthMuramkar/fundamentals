@@ -7,13 +7,15 @@ import { cn } from "@/lib/cn";
 import { usd } from "@/lib/format";
 import {
   DAMODARAN_QUIZ_PRESET,
-  gradeQuiz,
   QUIZ_PRESETS,
   QUIZ_TARGET_LABELS,
   type QuestionResult,
   type QuizInputs,
   type QuizProps,
   type QuizQuestion,
+  quizAnswered,
+  quizGrade,
+  quizSubmitted,
 } from "@/lib/widget-math";
 import { useDebouncedValue } from "../hooks";
 import type { WidgetAction, WidgetComponentProps } from "../types";
@@ -22,9 +24,6 @@ import styles from "./Quiz.module.css";
 export type { QuizProps };
 
 const blankInputs = (questions: readonly QuizQuestion[]): QuizInputs => Object.fromEntries(questions.map((q) => [q.id, ""]));
-
-const sameAnswers = (a: QuizInputs, b: QuizInputs) =>
-  [...new Set([...Object.keys(a), ...Object.keys(b)])].every((k) => (a[k] ?? "") === (b[k] ?? ""));
 
 /** Option id carried by `choose`: "<questionId>:<optionId>", unique across the quiz. */
 export const quizOptionId = (questionId: string, optionId: string) => `${questionId}:${optionId}`;
@@ -59,34 +58,35 @@ function feedbackText(q: QuizQuestion, r: QuestionResult): string {
 }
 
 /**
- * `quiz` Widget. Grading runs through the shared math module (`gradeQuiz`) the
- * moment the learner submits, so feedback is instant. The only local state is
- * presentational: which answers were last submitted (a grade shows while the
- * answers still match them) and which worked answers are open.
+ * `quiz` Widget. Grading runs through the shared math module (`quizGrade`) the
+ * moment the learner submits, so feedback is instant. Whether the answers are
+ * submitted lives in `inputs` (`submitted: "yes"`), so feedback is a pure
+ * function of props + inputs. The only local state is which worked answers
+ * are open.
  */
 export function Quiz({ props, inputs, onInputsChange, onAction, actionsDisabled = false }: WidgetComponentProps<QuizProps, QuizInputs>) {
   const { questions } = props;
-  const [submitted, setSubmitted] = useState<QuizInputs | null>(null);
   const [explained, setExplained] = useState<ReadonlySet<string>>(new Set());
   /** Playground only (no `onAction`): echo the Widget Action a Stage would send. */
   const [lastAction, setLastAction] = useState<string | null>(null);
 
-  const graded = submitted !== null && sameAnswers(submitted, inputs);
-  const grade = graded ? gradeQuiz(questions, inputs) : null;
+  const grade = quizGrade(questions, inputs);
+  const graded = grade !== null;
   const labels = quizActionLabels(questions);
 
   const send = (action: WidgetAction) => {
     if (onAction) onAction(action);
     else setLastAction(actionChipText(action, labels));
   };
-  const setAnswer = (id: string, value: string) => onInputsChange({ ...inputs, [id]: value });
+  const setAnswer = (id: string, value: string) => onInputsChange(quizAnswered(inputs, id, value));
+  /** A loaded answer set starts unsubmitted ("no" explicitly: hosts merge input patches). */
   const load = (next: QuizInputs) => {
     setExplained(new Set());
-    onInputsChange({ ...next });
+    onInputsChange({ ...next, submitted: "no" });
   };
 
   const submit = () => {
-    setSubmitted({ ...inputs });
+    onInputsChange(quizSubmitted(inputs));
     setExplained(new Set());
     const answers: Record<string, string | number> = {};
     for (const q of questions) {
