@@ -4,27 +4,28 @@
  * operations from #3 / ADR 0001. Pure and client/server-safe.
  */
 
+import type { WidgetId } from "@/components/widgets/registry";
+
+export type { WidgetId };
+
 export type WidgetProps = Record<string, unknown>;
 export type WidgetInputs = Record<string, unknown>;
 
-export type ShowWidget = {
-  op: "show_widget";
-  widget: string;
+/** A Widget as the tutor places it: shared by `show_widget` and the live Stage. */
+export type WidgetMount = {
+  widget: WidgetId;
   props: WidgetProps;
   inputs: WidgetInputs;
   /** Optional named Preset (#4). */
   preset?: string;
 };
+
+export type ShowWidget = { op: "show_widget" } & WidgetMount;
 export type PatchWidget = { op: "patch_widget"; inputs?: WidgetInputs; props?: WidgetProps };
 export type ClearStage = { op: "clear_stage" };
 export type StageOp = ShowWidget | PatchWidget | ClearStage;
 
-export type LiveWidget = {
-  widget: string;
-  props: WidgetProps;
-  inputs: WidgetInputs;
-  preset?: string;
-};
+export type LiveWidget = WidgetMount;
 
 export type StageState = {
   live: LiveWidget | null;

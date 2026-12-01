@@ -6,7 +6,7 @@ type Variant = "primary" | "ghost";
 type Size = "sm" | "md";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none " +
+  "hit-44 inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none " +
   "transition-[background-color,color,border-color,box-shadow] duration-200 ease-out-expo " +
   "disabled:opacity-45 disabled:pointer-events-none";
 

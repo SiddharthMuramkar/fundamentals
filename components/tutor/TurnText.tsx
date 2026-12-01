@@ -1,6 +1,6 @@
 "use client";
 
-import { CitationPill } from "@/components/ui";
+import { CitationPill, Numerals } from "@/components/ui";
 import type { Slide } from "@/lib/slides/parse";
 import { parseTurnText } from "@/lib/tutor/turn-text";
 
@@ -17,7 +17,9 @@ export function TurnText({
   return (
     <>
       {parseTurnText(text).map((seg, i) =>
-        seg.type === "text" ? <span key={i}>{seg.value}</span> : <CitationPill key={i} slide={seg.ref} onOpenSlide={onOpenSlide} anchor={anchor} />,
+        seg.type === "text" ? <span key={i}>
+          <Numerals>{seg.value}</Numerals>
+        </span> : <CitationPill key={i} slide={seg.ref} onOpenSlide={onOpenSlide} anchor={anchor} />,
       )}
     </>
   );

@@ -1,30 +1,44 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { GuestBanner, ViewerName } from "@/components/auth/ViewerStatus";
 import { BrandMark } from "@/components/site/BrandMark";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { SnapshotReadout } from "@/components/tutor/SnapshotReadout";
+import { TranscriptItem } from "@/components/tutor/Transcript";
+import { useTutorTurn } from "@/components/tutor/useTutorTurn";
+import { useWidgetSnapshot } from "@/components/tutor/useWidgetSnapshot";
+import { Button, Chip, Dialog, Numerals, SlideExcerpt } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import type { Lesson } from "@/lib/lessons/catalog";
 import { SPLIT_DEFAULT, SPLIT_MAX, SPLIT_MIN, splitAfterKey, splitFromPointer } from "@/lib/lesson-screen/split";
-import { applyStageOps, EMPTY_STAGE, learnerEditedInputs, type StageState } from "@/lib/stage/stage";
-import { tutorSourceFor } from "@/lib/tutor/registry";
-import type { TutorTurn } from "@/lib/tutor/source";
+import type { Slide } from "@/lib/slides/parse";
+import { applyStageOps, EMPTY_STAGE, learnerEditedInputs, type StageState, type WidgetInputs } from "@/lib/stage/stage";
+import { actionChipText } from "@/lib/tutor/chips";
+import { suggestedDetours, tutorSourceFor } from "@/lib/tutor/lesson-tutors";
+import type { TutorTurn, WidgetAction } from "@/lib/tutor/source";
 import { StagePane, type StageWidgetRenderer } from "./StagePane";
 import { StepRail } from "./StepRail";
+import { actionLabelsFor, renderRegistryWidget, snapshotFormatFor } from "./stageWidgets";
 import { TutorPlaceholder } from "./TutorPlaceholder";
 
 type Pane = "tutor" | "stage";
 
+const NO_INPUTS: WidgetInputs = {};
+
 /**
  * Lesson screen: Tutor (left) beside the Stage (right), locked to 100dvh.
  * ≥1024px: draggable split (35–65%). Below: `Tutor | Stage` tabs, Stage full-width.
+ * With a TutorSource, the tutor speaks first and drives the Stage; only its Turns change it.
  */
-export function LessonScreen({ lesson, renderWidget }: { lesson: Lesson; renderWidget?: StageWidgetRenderer }) {
+export function LessonScreen({ lesson, renderWidget = renderRegistryWidget }: { lesson: Lesson; renderWidget?: StageWidgetRenderer }) {
   const id = useId();
   const [stepIndex, setStepIndex] = useState(0);
-  const [stage, setStage] = useState<StageState>(EMPTY_STAGE);
-  const [streaming] = useState(false);
+  const [stage, setStageState] = useState<StageState>(EMPTY_STAGE);
+  const stageRef = useRef(stage);
+  const [openSlide, setOpenSlide] = useState<Slide | null>(null);
+  const tutorPaneRef = useRef<HTMLElement>(null);
   const [pane, setPane] = useState<Pane>("tutor");
   const [seenStageVersion, setSeenStageVersion] = useState(0);
   const [split, setSplit] = useState(SPLIT_DEFAULT);
@@ -32,21 +46,71 @@ export function LessonScreen({ lesson, renderWidget }: { lesson: Lesson; renderW
   const tabRefs = useRef<Record<Pane, HTMLButtonElement | null>>({ tutor: null, stage: null });
 
   const source = tutorSourceFor(lesson.lesson);
+  const step = lesson.steps[stepIndex];
+  const live = stage.live;
+  const snapshot = useWidgetSnapshot(live?.widget ?? null, live?.inputs ?? NO_INPUTS, { stageVersion: stage.version });
+
+  const setStage = useCallback((next: StageState) => {
+    stageRef.current = next;
+    setStageState(next);
+  }, []);
 
   /** Applies a tutor Turn: Stage operations, then Step change. The only way the Stage changes. */
-  const applyTurn = useCallback(
-    (turn: TutorTurn) => {
-      setStage((s) => applyStageOps(s, turn.stageOps));
-      if (turn.stepId) {
-        const i = lesson.steps.findIndex((s) => s.id === turn.stepId);
-        if (i >= 0) setStepIndex(i);
-      }
-    },
-    [lesson.steps],
+  function applyTurn(turn: TutorTurn) {
+    const next = applyStageOps(stageRef.current, turn.stageOps);
+    setStage(next);
+    if (next.live && turn.stageOps.some((op) => op.op === "show_widget")) snapshot.reset(next.live.inputs);
+    else if (next.live && turn.stageOps.some((op) => op.op === "patch_widget")) snapshot.commitTutorInputs(next.live.inputs);
+    if (turn.stepId) {
+      const i = lesson.steps.findIndex((s) => s.id === turn.stepId);
+      if (i >= 0) setStepIndex(i);
+    }
+  }
+
+  const { items, streaming, announcement, startTurn } = useTutorTurn({
+    source,
+    buildRequest: (trigger) => ({
+      lesson: lesson.lesson,
+      stepId: step.id,
+      trigger,
+      snapshot: snapshot.beginTurn(),
+    }),
+    onTurn: applyTurn,
+    // With a tutor, the first render is already "streaming": the enter Turn starts on mount.
+    initiallyStreaming: source !== null,
+  });
+
+  // Opening the Lesson is a Turn trigger: the tutor speaks first.
+  useEffect(() => {
+    void startTurn({ kind: "enter" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per mount
+  }, []);
+
+  // Follow the newest Turn (the Tutor section is the scroll container; the footer is sticky inside it).
+  useEffect(() => {
+    const pane = tutorPaneRef.current;
+    if (pane && items.length > 0) pane.scrollTop = pane.scrollHeight;
+  }, [items]);
+
+  function onWidgetAction(action: WidgetAction) {
+    // Picking a quiz option is a Widget Action, but a Turn per click is noise: the tutor answers on Submit.
+    if (action.type === "choose") return;
+    void startTurn({ kind: "widget_action", action }, actionChipText(action, actionLabelsFor(stageRef.current.live)));
+  }
+
+  const renderStageWidget: StageWidgetRenderer = (w, io) => (
+    <>
+      {renderWidget(w, io)}
+      <SnapshotReadout log={snapshot.log} dropped={snapshot.dropped} format={snapshotFormatFor(w.widget)} />
+    </>
   );
-  void applyTurn; // wired to the TutorSource in #19
 
   const stageBadge = pane !== "stage" && stage.version > seenStageVersion;
+
+  // Stage changes made while the Stage is on screen count as seen.
+  useEffect(() => {
+    if (pane === "stage") setSeenStageVersion(stage.version);
+  }, [pane, stage.version]);
 
   function selectPane(p: Pane) {
     setPane(p);
@@ -81,7 +145,6 @@ export function LessonScreen({ lesson, renderWidget }: { lesson: Lesson; renderW
     setSplit(Math.round(splitFromPointer(e.clientX, r)));
   }
 
-  const step = lesson.steps[stepIndex];
   const tabs: { value: Pane; label: string }[] = [
     { value: "tutor", label: "Tutor" },
     { value: "stage", label: "Stage" },
@@ -90,7 +153,7 @@ export function LessonScreen({ lesson, renderWidget }: { lesson: Lesson; renderW
   return (
     <div data-lesson-screen className="flex h-dvh flex-col overflow-hidden bg-paper">
       <header className="flex min-w-0 items-center gap-3 border-b border-rule px-4 py-2 lg:px-6">
-        <Link href="/" aria-label="Foundations of Finance, home" className="shrink-0 text-ink">
+        <Link href="/" aria-label="Foundations of Finance, home" className="hit-44 shrink-0 text-ink">
           <BrandMark />
         </Link>
         <h1 className="display min-w-0 flex-1 truncate text-base font-semibold tracking-[-0.01em]">
@@ -100,8 +163,11 @@ export function LessonScreen({ lesson, renderWidget }: { lesson: Lesson; renderW
         <p className="num hidden shrink-0 text-xs text-muted sm:block">
           Step {stepIndex + 1} of {lesson.stepCount}
         </p>
+        <ViewerName className="shrink-0 max-sm:max-w-[6rem]" />
         <ThemeToggle />
       </header>
+
+      <GuestBanner />
 
       <StepRail steps={lesson.steps} current={stepIndex} />
 
@@ -146,11 +212,41 @@ export function LessonScreen({ lesson, renderWidget }: { lesson: Lesson; renderW
         className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,var(--tutor-share))_auto_minmax(0,1fr)]"
       >
         <section
+          ref={tutorPaneRef}
           id={`${id}-tutor`}
           aria-label="Tutor"
           className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain lg:block", pane !== "tutor" && "max-lg:hidden")}
         >
-          {source ? null : <TutorPlaceholder lesson={lesson} step={step} stepIndex={stepIndex} />}
+          {source ? (
+            <div className="flex min-h-full flex-col">
+              <div className="flex flex-1 flex-col gap-4 p-4 lg:p-6">
+                {items.map((item, i) => (
+                  <TranscriptItem key={i} item={item} onOpenSlide={setOpenSlide} />
+                ))}
+              </div>
+              <div aria-live="polite" className="sr-only">
+                {announcement}
+              </div>
+              <div className="sticky bottom-0 flex flex-wrap items-center gap-2 border-t border-rule bg-paper px-4 py-3 lg:px-6">
+                {suggestedDetours(lesson.lesson, step.id).map((d) => (
+                  <Chip
+                    key={d.id}
+                    tone="amber"
+                    disabled={streaming}
+                    onClick={() => void startTurn({ kind: "detour", id: d.id }, d.text)}
+                    className="disabled:opacity-45"
+                  >
+                    <Numerals>{d.text}</Numerals>
+                  </Chip>
+                ))}
+                <Button size="sm" disabled={streaming} onClick={() => onWidgetAction({ type: "continue" })} className="ml-auto">
+                  Continue
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <TutorPlaceholder lesson={lesson} step={step} stepIndex={stepIndex} />
+          )}
         </section>
 
         <div
@@ -166,7 +262,7 @@ export function LessonScreen({ lesson, renderWidget }: { lesson: Lesson; renderW
           onPointerDown={onHandlePointerDown}
           onPointerMove={onHandlePointerMove}
           onDoubleClick={() => setSplit(SPLIT_DEFAULT)}
-          className="group hidden w-3 cursor-col-resize touch-none items-stretch justify-center outline-none lg:flex"
+          className="hit-44 group hidden w-3 cursor-col-resize touch-none items-stretch justify-center outline-none lg:flex"
         >
           <span className="w-px bg-rule transition-colors duration-150 group-hover:bg-blue group-focus-visible:w-0.5 group-focus-visible:bg-blue" />
         </div>
@@ -181,14 +277,24 @@ export function LessonScreen({ lesson, renderWidget }: { lesson: Lesson; renderW
         >
           <StagePane
             stage={stage}
-            renderWidget={renderWidget}
+            renderWidget={renderStageWidget}
             io={{
-              onInputsChange: (inputs) => setStage((s) => learnerEditedInputs(s, inputs)),
-              onAction: () => {},
+              onInputsChange: (inputs) => setStage(learnerEditedInputs(stageRef.current, inputs)),
+              onAction: onWidgetAction,
               actionsDisabled: streaming,
             }}
           />
         </section>
+
+        {/* Citation drawer: over the Tutor pane on desktop, a bottom sheet below 1024px. */}
+        <Dialog
+          open={openSlide !== null}
+          onClose={() => setOpenSlide(null)}
+          title={openSlide ? `Slide ${openSlide.ref}: ${openSlide.title}` : ""}
+          variant="pane"
+        >
+          {openSlide ? <SlideExcerpt markdown={openSlide.excerpt} /> : null}
+        </Dialog>
       </div>
     </div>
   );

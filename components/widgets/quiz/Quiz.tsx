@@ -1,30 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { Button, CitationPill, MetricReadout } from "@/components/ui";
+import { Button, CitationPill, MetricReadout, Numerals } from "@/components/ui";
 import { actionChipText } from "@/lib/tutor/chips";
 import { cn } from "@/lib/cn";
 import { usd } from "@/lib/format";
 import {
   DAMODARAN_QUIZ_PRESET,
-  gradeQuiz,
   QUIZ_PRESETS,
   QUIZ_TARGET_LABELS,
   type QuestionResult,
   type QuizInputs,
   type QuizProps,
   type QuizQuestion,
+  quizAnswered,
+  quizGrade,
+  quizSubmitted,
 } from "@/lib/widget-math";
 import { useDebouncedValue } from "../hooks";
 import type { WidgetAction, WidgetComponentProps } from "../types";
 import styles from "./Quiz.module.css";
+import { PresetFooter } from "../PresetFooter";
 
 export type { QuizProps };
 
 const blankInputs = (questions: readonly QuizQuestion[]): QuizInputs => Object.fromEntries(questions.map((q) => [q.id, ""]));
-
-const sameAnswers = (a: QuizInputs, b: QuizInputs) =>
-  [...new Set([...Object.keys(a), ...Object.keys(b)])].every((k) => (a[k] ?? "") === (b[k] ?? ""));
 
 /** Option id carried by `choose`: "<questionId>:<optionId>", unique across the quiz. */
 export const quizOptionId = (questionId: string, optionId: string) => `${questionId}:${optionId}`;
@@ -33,6 +33,7 @@ export const quizOptionId = (questionId: string, optionId: string) => `${questio
 export function quizActionLabels(questions: readonly QuizQuestion[]): Record<string, string> {
   const labels: Record<string, string> = { ...QUIZ_TARGET_LABELS };
   for (const q of questions) {
+    if (q.label) labels[`question:${q.id}`] = q.label;
     labels[`question:${q.id}`] ??= `question ${q.id}`;
     if (q.kind === "mc") for (const o of q.options) labels[quizOptionId(q.id, o.id)] = o.label;
   }
@@ -58,34 +59,35 @@ function feedbackText(q: QuizQuestion, r: QuestionResult): string {
 }
 
 /**
- * `quiz` Widget. Grading runs through the shared math module (`gradeQuiz`) the
- * moment the learner submits, so feedback is instant. The only local state is
- * presentational: which answers were last submitted (a grade shows while the
- * answers still match them) and which worked answers are open.
+ * `quiz` Widget. Grading runs through the shared math module (`quizGrade`) the
+ * moment the learner submits, so feedback is instant. Whether the answers are
+ * submitted lives in `inputs` (`submitted: "yes"`), so feedback is a pure
+ * function of props + inputs. The only local state is which worked answers
+ * are open.
  */
 export function Quiz({ props, inputs, onInputsChange, onAction, actionsDisabled = false }: WidgetComponentProps<QuizProps, QuizInputs>) {
   const { questions } = props;
-  const [submitted, setSubmitted] = useState<QuizInputs | null>(null);
   const [explained, setExplained] = useState<ReadonlySet<string>>(new Set());
   /** Playground only (no `onAction`): echo the Widget Action a Stage would send. */
   const [lastAction, setLastAction] = useState<string | null>(null);
 
-  const graded = submitted !== null && sameAnswers(submitted, inputs);
-  const grade = graded ? gradeQuiz(questions, inputs) : null;
+  const grade = quizGrade(questions, inputs);
+  const graded = grade !== null;
   const labels = quizActionLabels(questions);
 
   const send = (action: WidgetAction) => {
     if (onAction) onAction(action);
     else setLastAction(actionChipText(action, labels));
   };
-  const setAnswer = (id: string, value: string) => onInputsChange({ ...inputs, [id]: value });
+  const setAnswer = (id: string, value: string) => onInputsChange(quizAnswered(inputs, id, value));
+  /** A loaded answer set starts unsubmitted ("no" explicitly: hosts merge input patches). */
   const load = (next: QuizInputs) => {
     setExplained(new Set());
-    onInputsChange({ ...next });
+    onInputsChange({ ...next, submitted: "no" });
   };
 
   const submit = () => {
-    setSubmitted({ ...inputs });
+    onInputsChange(quizSubmitted(inputs));
     setExplained(new Set());
     const answers: Record<string, string | number> = {};
     for (const q of questions) {
@@ -128,7 +130,7 @@ export function Quiz({ props, inputs, onInputsChange, onAction, actionsDisabled 
             <li key={q.id} data-explain-target={`question:${q.id}`} className="flex min-w-0 flex-col gap-3">
               <p id={promptId} className="text-ink">
                 <span className="num mr-2 text-xs text-muted">Q{i + 1}</span>
-                {q.prompt}
+                <Numerals>{q.prompt}</Numerals>
               </p>
 
               {q.kind === "mc" ? (
@@ -172,7 +174,7 @@ export function Quiz({ props, inputs, onInputsChange, onAction, actionsDisabled 
                   className={cn("text-sm", result.status === "correct" ? "text-green" : result.status === "incorrect" ? "text-red" : "text-ink-2")}
                 >
                   <span aria-hidden="true">{result.status === "correct" ? "✓ " : result.status === "incorrect" ? "✗ " : "• "}</span>
-                  {feedbackText(q, result)}
+                  <Numerals>{feedbackText(q, result)}</Numerals>
                 </p>
               ) : null}
 
@@ -208,14 +210,7 @@ export function Quiz({ props, inputs, onInputsChange, onAction, actionsDisabled 
         </Button>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <Button size="sm" variant="ghost" onClick={() => load(QUIZ_PRESETS[DAMODARAN_QUIZ_PRESET].inputs)}>
-          {"Load Damodaran's Example"}
-        </Button>
-        <Button size="sm" variant="ghost" onClick={() => load(blankInputs(questions))}>
-          Reset
-        </Button>
-      </div>
+      <PresetFooter onLoadExample={() => load(QUIZ_PRESETS[DAMODARAN_QUIZ_PRESET].inputs)} onReset={() => load(blankInputs(questions))} divider={false} />
 
       {!onAction && lastAction ? (
         <p data-testid="last-action" className="num mt-4 text-xs text-muted">

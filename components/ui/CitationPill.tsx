@@ -2,7 +2,7 @@
 
 import { createContext, useContext, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import type { Slide, SlideIndex } from "@/lib/slides/parse";
+import type { Slide, SlideIndex, SlideRef } from "@/lib/slides/parse";
 import { Popover } from "./Popover";
 
 /*
@@ -17,17 +17,16 @@ export function SlideIndexProvider({ slides, children }: { slides: SlideIndex; c
   return <SlideIndexContext.Provider value={slides}>{children}</SlideIndexContext.Provider>;
 }
 
-export function useSlide(ref: string): Slide | undefined {
+export function useSlide(ref: SlideRef): Slide | undefined {
   return useContext(SlideIndexContext)[ref];
 }
 
 const pillClasses =
-  "num inline-flex min-h-7 items-center rounded-full border border-[color-mix(in_oklab,var(--blue)_45%,transparent)] px-2 align-baseline text-xs leading-5 text-blue " +
+  "num hit-44 inline-flex min-h-7 items-center rounded-full border border-[color-mix(in_oklab,var(--blue)_45%,transparent)] px-2 align-baseline text-xs leading-5 text-blue " +
   "transition-colors duration-150 ease-out-expo hover:bg-[color-mix(in_oklab,var(--blue)_14%,transparent)]";
 
 type Props = {
-  /** Slide ref "N.M". */
-  slide: string;
+  slide: SlideRef;
   /**
    * Opens the Slide somewhere else (e.g. the Lesson screen's Citation drawer)
    * instead of the built-in preview popover.

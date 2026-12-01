@@ -1,5 +1,5 @@
 import type { InputField } from "@/lib/widget-math/schema";
-import type { WidgetInputs } from "@/lib/stage/stage";
+import type { WidgetId, WidgetInputs } from "@/lib/stage/stage";
 import type { WidgetSnapshot } from "./source";
 
 /*
@@ -47,7 +47,7 @@ export function afterTurn(state: SnapshotLog): SnapshotLog {
 
 export function toSnapshot(
   state: SnapshotLog,
-  at: { widget: string; stageVersion: number; inputs: WidgetInputs },
+  at: { widget: WidgetId; stageVersion: number; inputs: WidgetInputs },
 ): WidgetSnapshot {
   return { widget: at.widget, stageVersion: at.stageVersion, inputs: { ...at.inputs }, log: [...state.log], dropped: state.dropped };
 }

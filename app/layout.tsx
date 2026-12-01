@@ -1,6 +1,6 @@
-import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter, Inter_Tight } from "next/font/google";
+import { AuthProvider } from "@/components/auth/AuthProvider";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -36,9 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <ClerkProvider>
-          {children}
-        </ClerkProvider>
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 import type { StageOp } from "@/lib/stage/stage";
 import { triggerKey, type TutorRequest, type TutorSource, type TutorTurn } from "./source";
-import { citationsIn } from "./turn-text";
+import { citationsIn, turnTextTokens } from "./turn-text";
 
 /*
  * Scripted tutor (demo; no LLM). A deterministic script keyed by
@@ -51,8 +51,7 @@ export function createScriptedTutor(script: TutorScript, { chunkMs = 35, wordsPe
   return {
     async send(request, { signal, onText } = {}) {
       const turn = resolveScriptedTurn(script, request);
-      // Words with trailing whitespace; a [Slide N.M] marker is one token so it never streams half-drawn.
-      const words = turn.text.match(/\[Slide \d+\.\d+\]\S*\s*|\S+\s*|\s+/g) ?? [""];
+      const words = turnTextTokens(turn.text);
       for (let i = wordsPerChunk; ; i += wordsPerChunk) {
         await new Promise<void>((resolve, reject) => {
           if (signal?.aborted) return reject(abortError());

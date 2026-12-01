@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { Button, MetricReadout, SegmentedControl, Slider } from "@/components/ui";
+import { Button, MetricReadout, Numerals, SegmentedControl, Slider } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { pct, usd } from "@/lib/format";
 import {
@@ -21,6 +21,7 @@ import { useDebouncedValue } from "../hooks";
 import type { WidgetComponentProps } from "../types";
 import { TimelineChart } from "./TimelineChart";
 import styles from "./CashFlowTimeline.module.css";
+import { PresetFooter } from "../PresetFooter";
 
 /** Tutor-owned props. None yet: the catalog's `view: pv|fv` can land here later. */
 export type CashFlowTimelineProps = Record<string, never>;
@@ -61,7 +62,7 @@ function PartEditor({
       <legend className="sr-only">{`Part ${n}`}</legend>
       <div className={styles.field}>
         <label htmlFor={`${id}-type`} className="text-xs text-muted">
-          {`Part ${n} type`}
+          <Numerals>{`Part ${n} type`}</Numerals>
         </label>
         <select
           id={`${id}-type`}
@@ -75,7 +76,7 @@ function PartEditor({
       </div>
       <div className={styles.field}>
         <label htmlFor={`${id}-amount`} className="text-xs text-muted">
-          {`Part ${n} amount`}
+          <Numerals>{`Part ${n} amount`}</Numerals>
         </label>
         <input
           id={`${id}-amount`}
@@ -91,7 +92,7 @@ function PartEditor({
       </div>
       <div className={styles.field}>
         <label htmlFor={`${id}-start`} className="text-xs text-muted">
-          {part.type === "simple" ? `Part ${n} year` : `Part ${n} first year`}
+          <Numerals>{part.type === "simple" ? `Part ${n} year` : `Part ${n} first year`}</Numerals>
         </label>
         <input
           id={`${id}-start`}
@@ -108,7 +109,7 @@ function PartEditor({
       {part.type === "annuity" ? (
         <div className={styles.field}>
           <label htmlFor={`${id}-n`} className="text-xs text-muted">
-            {`Part ${n} years`}
+            <Numerals>{`Part ${n} years`}</Numerals>
           </label>
           <input
             id={`${id}-n`}
@@ -252,19 +253,12 @@ export function CashFlowTimeline({ inputs, onInputsChange }: WidgetComponentProp
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={() => onInputsChange(structuredClone(CASH_FLOW_TIMELINE_PRESETS[DAMODARAN_TIMELINE_PRESET].inputs) as CashFlowTimelineInputs)}
-        >
-          {"Load Damodaran's Example"}
-        </Button>
-        <Button size="sm" variant="ghost" onClick={() => onInputsChange(structuredClone(CASH_FLOW_TIMELINE_DEFAULTS))}>
-          Reset
-        </Button>
+      <PresetFooter
+        onLoadExample={() => onInputsChange(structuredClone(CASH_FLOW_TIMELINE_PRESETS[DAMODARAN_TIMELINE_PRESET].inputs) as CashFlowTimelineInputs)}
+        onReset={() => onInputsChange(structuredClone(CASH_FLOW_TIMELINE_DEFAULTS))}
+      >
         <span className="num ml-auto text-xs text-muted">Slides 6.4–6.10</span>
-      </div>
+      </PresetFooter>
 
       <div aria-live="polite" className="sr-only">
         {announcement}

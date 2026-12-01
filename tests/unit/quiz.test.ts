@@ -9,6 +9,9 @@ import {
   QUIZ_DEFAULTS,
   QUIZ_PRESETS,
   QUIZ_TARGETS,
+  quizAnswered,
+  quizGrade,
+  quizSubmitted,
   rateShock,
   type QuizQuestion,
 } from "@/lib/widget-math";
@@ -125,5 +128,25 @@ describe("quiz Widget: Lesson 7 pricing check (s07-quiz-pricing)", () => {
 
   it("declares one explainable target per question", () => {
     expect(QUIZ_TARGETS).toEqual(["question:q1", "question:q2"]);
+  });
+});
+
+describe("quiz Widget: feedback is a pure function of inputs", () => {
+  const questions = LESSON_07_PRICING_QUIZ.questions;
+
+  it("shows no grade until the inputs record a submit", () => {
+    expect(quizGrade(questions, { q1: "a", q2: "899.87" })).toBeNull();
+  });
+
+  it("replaying submitted inputs reproduces the grade", () => {
+    const submitted = quizSubmitted({ q1: "a", q2: "899.30" });
+    expect(quizGrade(questions, submitted)).toMatchObject({ correct: 1, graded: 2 });
+    expect(quizGrade(questions, JSON.parse(JSON.stringify(submitted)))).toMatchObject({ correct: 1, graded: 2 });
+  });
+
+  it("editing an answer after submitting clears the stale grade", () => {
+    const edited = quizAnswered(quizSubmitted({ q1: "b", q2: "899.87" }), "q1", "a");
+    expect(edited).toMatchObject({ q1: "a", q2: "899.87", submitted: "no" });
+    expect(quizGrade(questions, edited)).toBeNull();
   });
 });
