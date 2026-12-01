@@ -25,7 +25,8 @@ for (const l of catalog) {
     const current = stepRail(page).locator('[aria-current="step"]');
     await expect(current).toHaveCount(1);
     await expect(current).toContainText(l.steps[0].title);
-    await expect(tutor(page)).toContainText(/scripted demo available for Lesson 7/i);
+    // Lesson 7 runs the scripted tutor (e2e/lesson-7.spec.ts); the rest show the placeholder.
+    if (l.lesson !== 7) await expect(tutor(page)).toContainText(/scripted demo available for Lesson 7/i);
   });
 }
 

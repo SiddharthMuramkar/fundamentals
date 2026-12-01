@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LessonScreen } from "@/components/lesson/LessonScreen";
+import { SlideIndexProvider } from "@/components/ui";
 import { getLesson, loadLessonCatalog } from "@/lib/lessons/catalog";
+import { pickSlides } from "@/lib/slides/load";
 
 type Params = { n: string };
 
@@ -23,5 +25,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function LessonPage({ params }: { params: Promise<Params> }) {
   const lesson = lessonFor((await params).n);
   if (!lesson) notFound();
-  return <LessonScreen lesson={lesson} />;
+  return (
+    <SlideIndexProvider slides={pickSlides({ session: lesson.lesson })}>
+      <LessonScreen lesson={lesson} />
+    </SlideIndexProvider>
+  );
 }

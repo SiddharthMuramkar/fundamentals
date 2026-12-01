@@ -4,7 +4,8 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import styles from "./Dialog.module.css";
 
-type Variant = "dialog" | "drawer" | "sheet";
+/** pane = bottom sheet below 1024px, a drawer over the left (Tutor) pane above, as wide as `--tutor-share`. */
+type Variant = "dialog" | "drawer" | "sheet" | "pane";
 
 const FOCUSABLE =
   'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';

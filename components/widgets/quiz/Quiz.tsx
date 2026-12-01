@@ -33,6 +33,7 @@ export const quizOptionId = (questionId: string, optionId: string) => `${questio
 export function quizActionLabels(questions: readonly QuizQuestion[]): Record<string, string> {
   const labels: Record<string, string> = { ...QUIZ_TARGET_LABELS };
   for (const q of questions) {
+    if (q.label) labels[`question:${q.id}`] = q.label;
     labels[`question:${q.id}`] ??= `question ${q.id}`;
     if (q.kind === "mc") for (const o of q.options) labels[quizOptionId(q.id, o.id)] = o.label;
   }

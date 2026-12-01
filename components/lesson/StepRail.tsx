@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { Pill } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import type { Step } from "@/lib/lessons/catalog";
@@ -5,9 +8,22 @@ import { STEP_TONE } from "@/lib/lessons/step-tone";
 
 /** The Lesson Plan's Steps in order, current one highlighted. Scrolls sideways inside itself. */
 export function StepRail({ steps, current }: { steps: Step[]; current: number }) {
+  const listRef = useRef<HTMLOListElement>(null);
+
+  // Keep the current Step visible as the Lesson advances (scroll the rail only, never the page).
+  useEffect(() => {
+    const list = listRef.current;
+    const item = list?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!list || !item) return;
+    const left = item.offsetLeft - list.offsetLeft;
+    if (left < list.scrollLeft || left + item.offsetWidth > list.scrollLeft + list.clientWidth) {
+      list.scrollLeft = left - (list.clientWidth - item.offsetWidth) / 2;
+    }
+  }, [current]);
+
   return (
     <nav aria-label="Step rail" className="min-w-0 border-b border-rule">
-      <ol className="flex gap-1.5 overflow-x-auto px-4 py-2.5 [scrollbar-width:thin] lg:px-6">
+      <ol ref={listRef} className="flex gap-1.5 overflow-x-auto px-4 py-2.5 [scrollbar-width:thin] lg:px-6">
         {steps.map((s, i) => {
           const isCurrent = i === current;
           return (

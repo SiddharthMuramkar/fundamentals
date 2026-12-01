@@ -38,7 +38,7 @@ export function StagePane({
     );
   }
   return (
-    <div className="p-4 lg:p-6" data-widget={stage.live.widget}>
+    <div className="flex flex-col gap-3 p-4 lg:p-6" data-stage-widget={stage.live.widget}>
       {renderWidget(stage.live, io)}
     </div>
   );
