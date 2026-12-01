@@ -15,6 +15,8 @@ export default defineConfig({
   webServer: {
     // Tests run against the built app: `npm run build` first.
     command: `npx next start -p ${PORT}`,
+    // Skip the Clerk proxy so tests don't round-trip to Clerk (see proxy.ts).
+    env: { E2E_DISABLE_CLERK: "1" },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

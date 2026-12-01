@@ -1,3 +1,4 @@
+import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter, Inter_Tight } from "next/font/google";
 import { themeInitScript } from "@/lib/theme";
@@ -34,7 +35,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Sets data-theme before first paint: localStorage → prefers-color-scheme → dark. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <ClerkProvider>
+          {children}
+        </ClerkProvider>
+      </body>
     </html>
   );
 }
