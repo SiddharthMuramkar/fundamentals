@@ -13,8 +13,10 @@ export default defineConfig({
   },
   projects: [{ name: "chromium" }],
   webServer: {
-    // Tests run against the built app: `npm run build` first.
+    // Tests run against the built app with the stub auth adapter:
+    // `npm run build:e2e` first. Blank Clerk keys so .env.local doesn't turn Clerk on.
     command: `npx next start -p ${PORT}`,
+    env: { NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "", CLERK_SECRET_KEY: "" },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

@@ -61,3 +61,33 @@ _Avoid_: Data, series, feed
 **Citation**:
 A reference from tutor output to a specific Slide, shown so the learner can open the underlying source.
 _Avoid_: Source, footnote
+
+## People
+
+**Owner**:
+The single person who runs the app: supplies the keys, approves Lesson Plans, and is the only one who can open `/admin`. The Owner is also a Learner.
+_Avoid_: Admin (as a role name), operator, teacher
+
+**Learner**:
+A signed-in person working through Lessons; their progress, Turns and usage are recorded against them.
+_Avoid_: Student, user (when meaning the person learning)
+
+**Guest**:
+A signed-out visitor using the scripted Lesson 7 preview; nothing is saved and no Turn is billed.
+_Avoid_: Anonymous user, visitor
+
+## Usage
+
+**Daily Cap**:
+The most a Learner's Turns may cost in one calendar day. Once it is reached, the tutor stops taking that Learner's Turns until the next day. The Owner can set it per Learner, and the Owner is exempt from it.
+_Avoid_: Quota, budget, allowance
+
+**Global Cap**:
+The most all Learners' Turns together may cost in one calendar month. Once it is reached, the tutor is paused for everyone except the Owner until the month resets.
+_Avoid_: Spend limit, budget
+
+## Quality
+
+**Eval Scenario**:
+One staged moment in a Lesson (a Step, what came before, and the learner's message or Widget Action) used to judge how well the tutor handles it.
+_Avoid_: Test case, fixture, prompt
