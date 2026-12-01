@@ -108,6 +108,12 @@
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
+  /* Lesson screen: locked to 100dvh, panes scroll internally, the page body never does. */
+  html:has([data-lesson-screen]),
+  body:has([data-lesson-screen]) {
+    overflow: hidden;
+    height: 100%;
+  }
   :focus-visible {
     outline: 2px solid var(--blue);
     outline-offset: 2px;

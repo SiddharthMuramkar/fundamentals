@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3107;
+// E2E_PORT lets parallel worktrees run their own server instead of reusing a stale one.
+const PORT = Number(process.env.E2E_PORT ?? 3107);
 
 export default defineConfig({
   testDir: "./e2e",
