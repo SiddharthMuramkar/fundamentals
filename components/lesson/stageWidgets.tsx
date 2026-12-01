@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentType } from "react";
-import { isWidgetId, WIDGETS } from "@/components/widgets/registry";
+import { isWidgetId, WIDGETS, type WidgetId } from "@/components/widgets/registry";
 import type { WidgetComponentProps, WidgetDefinition } from "@/components/widgets/types";
 import type { LiveWidget } from "@/lib/stage/stage";
 import type { SnapshotFormat } from "@/lib/tutor/snapshot";
@@ -38,6 +38,6 @@ export function actionLabelsFor(live: LiveWidget | null): Partial<Record<string,
 }
 
 /** How the Widget Snapshot readout names and formats a Widget's inputs, from the registry. */
-export function snapshotFormatFor(widget: string): SnapshotFormat {
+export function snapshotFormatFor(widget: WidgetId): SnapshotFormat {
   return definition(widget)?.snapshotFormat ?? { schema: {} };
 }

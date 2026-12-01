@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, MetricReadout, SegmentedControl, Slider } from "@/components/ui";
+import { MetricReadout, SegmentedControl, Slider } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { signedUsd, usd, usdOrUnlimited } from "@/lib/format";
 import {
@@ -17,6 +17,7 @@ import { useDebouncedValue } from "../hooks";
 import type { WidgetComponentProps } from "../types";
 import { PayoffChart } from "./PayoffChart";
 import styles from "./PayoffDiagram.module.css";
+import { PresetFooter } from "../PresetFooter";
 
 /** No tutor-owned props yet (catalog's `type` is an input here so the visitor can toggle it). */
 export type PayoffDiagramProps = Record<string, never>;
@@ -122,15 +123,12 @@ export function PayoffDiagram({ inputs, onInputsChange }: WidgetComponentProps<P
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
-        <Button size="sm" variant="ghost" onClick={() => onInputsChange({ ...PAYOFF_DIAGRAM_PRESETS[DAMODARAN_PAYOFF_PRESET].inputs })}>
-          {"Load Damodaran's Example"}
-        </Button>
-        <Button size="sm" variant="ghost" onClick={() => onInputsChange({ ...PAYOFF_DIAGRAM_DEFAULTS })}>
-          Reset
-        </Button>
+      <PresetFooter
+        onLoadExample={() => onInputsChange({ ...PAYOFF_DIAGRAM_PRESETS[DAMODARAN_PAYOFF_PRESET].inputs })}
+        onReset={() => onInputsChange({ ...PAYOFF_DIAGRAM_DEFAULTS })}
+      >
         <span className="num ml-auto text-xs text-muted">Slides 9.3–9.5 · Illustrative numbers</span>
-      </div>
+      </PresetFooter>
 
       <div aria-live="polite" className="sr-only">
         {announcement}

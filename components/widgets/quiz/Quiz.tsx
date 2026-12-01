@@ -20,6 +20,7 @@ import {
 import { useDebouncedValue } from "../hooks";
 import type { WidgetAction, WidgetComponentProps } from "../types";
 import styles from "./Quiz.module.css";
+import { PresetFooter } from "../PresetFooter";
 
 export type { QuizProps };
 
@@ -209,14 +210,7 @@ export function Quiz({ props, inputs, onInputsChange, onAction, actionsDisabled 
         </Button>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <Button size="sm" variant="ghost" onClick={() => load(QUIZ_PRESETS[DAMODARAN_QUIZ_PRESET].inputs)}>
-          {"Load Damodaran's Example"}
-        </Button>
-        <Button size="sm" variant="ghost" onClick={() => load(blankInputs(questions))}>
-          Reset
-        </Button>
-      </div>
+      <PresetFooter onLoadExample={() => load(QUIZ_PRESETS[DAMODARAN_QUIZ_PRESET].inputs)} onReset={() => load(blankInputs(questions))} divider={false} />
 
       {!onAction && lastAction ? (
         <p data-testid="last-action" className="num mt-4 text-xs text-muted">

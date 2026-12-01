@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Chip, MetricReadout, Pill, Slider } from "@/components/ui";
+import { Chip, MetricReadout, Pill, Slider } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { pct, signedPct } from "@/lib/format";
 import {
@@ -15,6 +15,7 @@ import {
 import { useDebouncedValue } from "../hooks";
 import type { WidgetComponentProps } from "../types";
 import styles from "./BalanceSheet.module.css";
+import { PresetFooter } from "../PresetFooter";
 
 /** Tutor-owned props. None yet (catalog `highlight` comes with Lesson 8). */
 export type BalanceSheetProps = Record<string, never>;
@@ -188,16 +189,13 @@ export function BalanceSheet({ inputs, onInputsChange }: WidgetComponentProps<Ba
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
-        <Button size="sm" variant="ghost" onClick={() => onInputsChange({ ...BALANCE_SHEET_PRESETS[DAMODARAN_BALANCE_SHEET_PRESET].inputs })}>
-          {"Load Damodaran's Example"}
-        </Button>
-        <Button size="sm" variant="ghost" onClick={() => onInputsChange({ ...BALANCE_SHEET_DEFAULTS })}>
-          Reset
-        </Button>
+      <PresetFooter
+        onLoadExample={() => onInputsChange({ ...BALANCE_SHEET_PRESETS[DAMODARAN_BALANCE_SHEET_PRESET].inputs })}
+        onReset={() => onInputsChange({ ...BALANCE_SHEET_DEFAULTS })}
+      >
         <Pill tone="amber">Illustrative numbers</Pill>
         <span className="num ml-auto text-xs text-muted">Slides 2.1–2.7</span>
-      </div>
+      </PresetFooter>
 
       <div aria-live="polite" className="sr-only">
         {announcement}

@@ -22,6 +22,7 @@ import { useDebouncedValue } from "../hooks";
 import type { WidgetComponentProps } from "../types";
 import { PriceYieldCurve } from "./PriceYieldCurve";
 import styles from "./BondPricer.module.css";
+import { PresetFooter } from "../PresetFooter";
 
 /** Tutor-owned props (catalog subset). `credit: "off"` hides the rating selector. */
 export type BondPricerProps = {
@@ -174,15 +175,12 @@ export function BondPricer({ props, inputs, onInputsChange, onAction, actionsDis
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
-        <Button size="sm" variant="ghost" onClick={() => onInputsChange({ ...BOND_PRICER_PRESETS[props.damodaranPreset ?? DAMODARAN_BOND_PRESET].inputs })}>
-          {"Load Damodaran's Example"}
-        </Button>
-        <Button size="sm" variant="ghost" onClick={() => onInputsChange({ ...BOND_PRICER_DEFAULTS })}>
-          Reset
-        </Button>
+      <PresetFooter
+        onLoadExample={() => onInputsChange({ ...BOND_PRICER_PRESETS[props.damodaranPreset ?? DAMODARAN_BOND_PRESET].inputs })}
+        onReset={() => onInputsChange({ ...BOND_PRICER_DEFAULTS })}
+      >
         <span className="num ml-auto text-xs text-muted">Slides 7.3–7.11</span>
-      </div>
+      </PresetFooter>
 
       {onAction ? (
         <div role="group" aria-label="Widget Actions" className="mt-3 flex flex-wrap items-center gap-2">
