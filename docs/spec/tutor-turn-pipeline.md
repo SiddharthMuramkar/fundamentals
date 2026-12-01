@@ -38,7 +38,7 @@ Each turn records `promptVersion` (a git SHA). Changing a prompt means opening a
 
 | Tool | Purpose | On failure |
 |---|---|---|
-| `show_widget {widget, preset? \| props, inputs}` | `widget` is an enum of the catalog. `props`/`inputs` are loose objects that the server checks with that Widget's Zod schema, then turns into `createSurface`. A quiz's `key` is held by the server and stripped. | The model gets a precise validation error and may retry twice. After that it must carry on in text only. |
+| `show_widget {widget, preset? \| props, inputs}` | `widget` is an enum of the catalog. `props`/`inputs` are loose objects that the server checks with that Widget's Zod schema, then turns into `createSurface`. A quiz's `key` is held by the server and stripped. | The model gets a precise validation error and may retry twice. After that, see **Widget failure**. |
 | `patch_widget {inputs?, props?}` | `updateDataModel` / `updateComponents` | Error if the Stage is empty |
 | `clear_stage` | `deleteSurface` | none |
 | `grade_quiz {quizId, passed, perQuestion}` | The tutor's verdict, recorded as structured data. Mastery and the progress guard read it. | Error if the quiz is unknown or not submitted |
@@ -127,3 +127,17 @@ Decided in **Stage restore on reload** (wayfinder ticket #22).
   - graded: locked, showing the learner's submitted answers, a ✓/✗ for each question from `grade_quiz`, and the overall pass or fail. The key is never revealed.
   - submitted but never graded (the Turn failed): answers are pre-filled and can be submitted again. It still counts as the first try.
   - not submitted: comes back blank.
+
+## Widget failure
+
+Decided in **Widget failure UX** (wayfinder ticket #23).
+
+- **Retries are invisible**: while `show_widget` fails validation (up to 3 attempts), the learner sees only the status phase ("Building the bond pricer"). Nothing is applied or streamed until a call validates.
+- **Server fallback**: after the third failure, if the call was for the current Step's planned `widget` and that Widget is not a quiz, the server shows it with its catalog `defaults`. The tool result tells the tutor ("server showed bond-pricer with defaults; patch_widget to adjust"). A failed Detour Widget, or a quiz Widget, gets no fallback.
+- **Total failure**: the Stage stays exactly as it was (previous Widget or empty). There is no client-made placeholder. The system prompt requires the tutor to add one plain line in chat ("Couldn't load the interactive, let's work it in text") and carry on.
+- **Client render failure** (a valid surface whose component throws, or one that A2UI rejects): an error boundary shows "This Widget couldn't load." on the Stage. The client POSTs a render-failure report, which is a log write and not a Turn. The next learner Turn's Snapshot block carries `Stage: <widget> failed to render`, and the tutor switches to text. No Turn fires automatically.
+- **Interactive Step without its Widget**: progresses as normal. There is no guard, and the learner can Continue. Mastery is unaffected.
+- **Quiz Step**:
+  - If no quiz Widget ever validates, the Turn ends `failed` with "Tutor hit a problem — Retry". The guard is never relaxed.
+  - If the quiz fails to render, the tutor shows one fresh quiz on the next learner Turn. If that also fails, the learner stays on the Step. A quiz that failed to render does not use up the first try.
+- **Logging**: every invalid `show_widget` attempt (args, Zod error, attempt number), every server fallback, and every client render report are persisted on the Turn and linked to their stage op. Transcripts show an inline marker ("⚠ bond-pricer: 3 invalid attempts → server fallback"). Turn status stays `ok` / `failed` / `stopped`.

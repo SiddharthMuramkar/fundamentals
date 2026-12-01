@@ -63,7 +63,9 @@ All pages are server-rendered with no client polling.
   - learner messages and Widget Actions
   - Step markers and tutor messages
   - validated tool calls and quiz grades
+  - Widget failure markers
   - each Turn's status, usage, cost and `promptVersion`
 
   There is no edit or delete.
+- **`/admin/widget-failures`**: the last 30 days of invalid `show_widget` attempts, server fallbacks and client render failures, with Widget, Learner, a Turn link and the error. It lets schema bugs be noticed without reading transcripts (decided in **Widget failure UX**, #23).
 - **`/admin/invitations`**: the invite form and the invitation list with Revoke and Resend.
