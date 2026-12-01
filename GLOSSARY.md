@@ -30,6 +30,10 @@ _Avoid_: Curriculum, syllabus, script
 A free-form learner question asked mid-Lesson that is answered without changing the learner's current Step.
 _Avoid_: Tangent, side question
 
+**Turn**:
+One tutor response to one trigger (a learner message, a Widget Action, or the opening of a fresh Lesson); it may span a Step change.
+_Avoid_: Reply, exchange, round
+
 **Widget**:
 An interactive generative-UI component (calculator, chart, quiz, balance sheet) the tutor places in front of the learner.
 _Avoid_: Card, gadget, control
