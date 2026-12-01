@@ -5,3 +5,5 @@ next-env.d.ts
 test-results/
 playwright-report/
 .DS_Store
+.env
+.env*.local

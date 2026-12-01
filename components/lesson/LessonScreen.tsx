@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { GuestBanner, ViewerName } from "@/components/auth/ViewerStatus";
 import { BrandMark } from "@/components/site/BrandMark";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { cn } from "@/lib/cn";
@@ -100,8 +101,11 @@ export function LessonScreen({ lesson, renderWidget }: { lesson: Lesson; renderW
         <p className="num hidden shrink-0 text-xs text-muted sm:block">
           Step {stepIndex + 1} of {lesson.stepCount}
         </p>
+        <ViewerName className="shrink-0 max-sm:max-w-[6rem]" />
         <ThemeToggle />
       </header>
+
+      <GuestBanner />
 
       <StepRail steps={lesson.steps} current={stepIndex} />
 
