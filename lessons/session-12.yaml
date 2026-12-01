@@ -1,0 +1,116 @@
+lesson: 12
+title: "Currencies & Exchange Rates"
+steps:
+  - id: s12-same-company
+    title: "Same company, different numbers"
+    type: hook
+    slides: ["12.1"]
+    objective: "Notice that switching currency changes the numbers but shouldn't change the value."
+    seed: >-
+      Value the same Indonesian company in US dollars and in rupiah: growth and
+      discount rates look wildly different. Ask the learner which valuation is
+      right.
+
+  - id: s12-inflation-and-rates
+    title: "Inflation and interest rates across currencies"
+    type: concept
+    slides: ["12.1", "12.2"]
+    objective: "Explain that differences between currencies come from inflation, and that it shows up in their risk-free rates."
+    seed: >-
+      Business risk doesn't change with currency; inflation does. Let the learner
+      browse July 2020 risk-free rates, from the Swiss franc below zero to the
+      Zambian kwacha near 38%.
+    widget: chart-explorer
+
+  - id: s12-currency-rate
+    title: "Building a risk-free rate in another currency"
+    type: example
+    slides: ["12.3"]
+    objective: "Derive a currency's risk-free rate from the US dollar rate and the inflation differential."
+    seed: >-
+      Reproduce the Egyptian pound example (10.53%) with both the simple and the
+      compounded formula, and frame it as a sanity check on rates you don't trust.
+    widget: fx-parity
+
+  - id: s12-currency-consistency
+    title: "Currency consistency"
+    type: concept
+    slides: ["12.4"]
+    objective: "Explain why the cash flows and the discount rate must carry the same inflation assumption."
+    seed: >-
+      Show the DCF with inflation entering both the numerator and the denominator;
+      mixing currencies, such as rupiah cash flows with a dollar rate, breaks the
+      valuation. Answer the hook.
+    widget: dcf-builder
+
+  - id: s12-quiz-consistency
+    title: "Check: currencies and consistency"
+    type: quiz
+    slides: ["12.1", "12.2", "12.3", "12.4"]
+    objective: "Confirm the learner can convert a risk-free rate across currencies and spot an inconsistent valuation."
+    seed: >-
+      Include one rate-conversion calculation and one item showing a valuation with
+      mismatched currencies.
+    widget: quiz
+
+  - id: s12-forecasting-approaches
+    title: "Three ways to forecast exchange rates"
+    type: concept
+    slides: ["12.5", "12.6", "12.7"]
+    objective: "Name expert, market and parity forecasts, and explain why expert forecasts make poor inputs."
+    seed: >-
+      If you could really forecast currencies, there are easier ways to get rich.
+      Building in your own currency views muddies a project decision.
+
+  - id: s12-forwards
+    title: "Market forecasts: forward rates"
+    type: interactive
+    slides: ["12.8", "12.9"]
+    objective: "Read a forward rate curve and explain the limits of forward markets in emerging currencies."
+    seed: >-
+      Let the learner explore the $/euro forwards out to ten years, then contrast
+      them with emerging market currencies, where forwards stop early or are set by
+      banks.
+    widget: chart-explorer
+
+  - id: s12-interest-rate-parity
+    title: "Interest rate parity"
+    type: interactive
+    slides: ["12.10"]
+    objective: "Forecast an exchange rate from an interest rate differential, matching the horizon."
+    seed: >-
+      Reproduce $1.1777 per euro from $1.1662 at 2% vs 1%, then let the learner
+      extend the horizon with compounded rates. It's an arbitrage condition, so
+      compare with the forward rates they just saw.
+    widget: fx-parity
+
+  - id: s12-ppp
+    title: "Purchasing power parity"
+    type: interactive
+    slides: ["12.11", "12.12"]
+    objective: "Forecast exchange rates from inflation differentials over several years."
+    seed: >-
+      Start with the rupee (about 9% depreciation per year), then let the learner set
+      inflation for the rupee, the real and the franc and reproduce the 10-year
+      table. High-inflation currencies depreciate.
+    widget: fx-parity
+
+  - id: s12-quiz-forecasting
+    title: "Check: forecasting exchange rates"
+    type: quiz
+    slides: ["12.5", "12.6", "12.7", "12.8", "12.9", "12.10", "12.11", "12.12"]
+    objective: "Confirm the learner can apply both parity conditions and judge each forecasting approach."
+    seed: >-
+      Include one interest rate parity calculation, one PPP calculation over two
+      years, and one item on why to avoid expert currency views in a project
+      valuation.
+    widget: quiz
+
+  - id: s12-recap
+    title: "Recap, and the course in one picture"
+    type: recap
+    slides: ["12.4", "12.10", "12.11"]
+    objective: "Restate currency consistency and the parity conditions, and connect them back to the course's building blocks."
+    seed: >-
+      Recap this Lesson, then close the course by returning to the six building
+      blocks from Lesson 1 and showing where each Lesson fits.

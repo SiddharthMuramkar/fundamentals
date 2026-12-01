@@ -1,0 +1,103 @@
+lesson: 4
+title: "What Is Risk?"
+steps:
+  - id: s04-coin-game
+    title: "How much would you pay to play?"
+    type: hook
+    slides: ["4.4"]
+    objective: "Commit to a price for the doubling coin-flip game before seeing the math."
+    seed: >-
+      Pose the coin-flip game exactly as on the slide and ask the learner to name a
+      price. Don't reveal the expected value yet; the gap is the payoff later.
+
+  - id: s04-risk-history
+    title: "Risk through history, and Knight's distinction"
+    type: concept
+    slides: ["4.1", "4.2"]
+    objective: "Trace how physical and economic risk separated, and state Knight's risk-versus-uncertainty distinction."
+    seed: >-
+      Go from hunters to seamen and merchants to modern markets. Use Knight's urn of
+      red and black balls, then Damodaran's pushback that we care about all
+      uncertainty, measurable or not.
+
+  - id: s04-defining-risk
+    title: "Risk is both danger and opportunity"
+    type: concept
+    slides: ["4.3"]
+    objective: "Explain why in business risk must count both upside and downside."
+    seed: >-
+      If risk were purely negative, the rational move would be to avoid it entirely,
+      and no business would exist. Risk-taking means weighing the positives against
+      the negatives.
+
+  - id: s04-quiz-definition
+    title: "Check: what risk is"
+    type: quiz
+    slides: ["4.1", "4.2", "4.3"]
+    objective: "Confirm the learner can apply Knight's distinction and the two-sided definition."
+    seed: >-
+      Present a scenario and ask whether it is risk or uncertainty, and why it
+      matters less than people think.
+    widget: quiz
+
+  - id: s04-st-petersburg
+    title: "The St. Petersburg paradox"
+    type: interactive
+    slides: ["4.4", "4.5"]
+    objective: "Show that the game's expected value is infinite and explain why people pay only about $2."
+    seed: >-
+      Let the learner play many rounds and watch the running average. Then reveal
+      Bernoulli's two findings: prices vary across people, and the utility of each
+      extra dollar falls with wealth. Compare with the learner's price from the
+      hook.
+    widget: coin-flip-game
+
+  - id: s04-certainty-equivalent
+    title: "Measuring risk aversion"
+    type: interactive
+    slides: ["4.6"]
+    objective: "Compute a certainty equivalent and read risk aversion off the gap from expected value."
+    seed: >-
+      Use a concave utility curve: the learner sets a gamble, finds their certainty
+      equivalent, and sees the risk premium as the gap. Mention risk aversion
+      coefficients as the curvature, not as a formula drill.
+    widget: utility-curve
+
+  - id: s04-evidence
+    title: "What the evidence says"
+    type: concept
+    slides: ["4.7", "4.8"]
+    objective: "Name the four sources of evidence on risk aversion and the main differences across people."
+    seed: >-
+      Cover experiments, surveys, asset prices and gambling or game-show data, then
+      the findings on gender and bet size, experience, age and marital status, and
+      culture.
+
+  - id: s04-quiz-aversion
+    title: "Check: measuring risk aversion"
+    type: quiz
+    slides: ["4.4", "4.5", "4.6", "4.7", "4.8"]
+    objective: "Confirm the learner can compute a certainty equivalent and interpret evidence on risk aversion."
+    seed: >-
+      Use one certainty-equivalent calculation and one item asking which evidence
+      source suits a given research question.
+    widget: quiz
+
+  - id: s04-quirks
+    title: "The quirks: framing, loss aversion and more"
+    type: interactive
+    slides: ["4.9", "4.10"]
+    objective: "Recognise framing, loss aversion, myopic loss aversion, the house money effect, the breakeven effect and long-shot bias."
+    seed: >-
+      Put the slide's paired choices to the learner live ($750 sure vs 75% of
+      $1000, then the loss version) and use their own answers to reveal each quirk.
+    widget: choice-pair
+
+  - id: s04-recap
+    title: "Recap: we are risk averse, with quirks"
+    type: recap
+    slides: ["4.10"]
+    objective: "Restate the summary findings on risk aversion and its quirks."
+    seed: >-
+      Recap using the learner's own choices from the quirks Step, then preview
+      Lesson 5: if we're risk averse, how do we measure the risk we demand pay for?
