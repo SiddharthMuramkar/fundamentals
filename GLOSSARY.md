@@ -61,3 +61,17 @@ _Avoid_: Data, series, feed
 **Citation**:
 A reference from tutor output to a specific Slide, shown so the learner can open the underlying source.
 _Avoid_: Source, footnote
+
+## People
+
+**Owner**:
+The single person who runs the app: supplies the keys, approves Lesson Plans, and is the only one who can open `/admin`. The Owner is also a Learner.
+_Avoid_: Admin (as a role name), operator, teacher
+
+**Learner**:
+A signed-in person working through Lessons; their progress, Turns and usage are recorded against them.
+_Avoid_: Student, user (when meaning the person learning)
+
+**Guest**:
+A signed-out visitor using the scripted Lesson 7 preview; nothing is saved and no Turn is billed.
+_Avoid_: Anonymous user, visitor
