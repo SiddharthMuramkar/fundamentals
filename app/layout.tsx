@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter, Inter_Tight } from "next/font/google";
+import { AuthProvider } from "@/components/auth/AuthProvider";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -34,7 +35,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Sets data-theme before first paint: localStorage → prefers-color-scheme → dark. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }

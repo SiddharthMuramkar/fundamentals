@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavAccount } from "@/components/auth/ViewerStatus";
 import { ButtonLink } from "@/components/ui";
 import { BrandMark } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
@@ -39,12 +40,7 @@ export function Nav() {
         </ul>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2 md:ml-0">
-          <Link
-            href="/sign-in"
-            className="rounded-full px-2.5 py-2 text-sm whitespace-nowrap text-ink-2 transition-colors duration-150 hover:text-ink"
-          >
-            Sign in
-          </Link>
+          <NavAccount />
           <ButtonLink href="/lesson/1" size="sm">
             Start Lesson 1
           </ButtonLink>
