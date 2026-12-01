@@ -1,0 +1,110 @@
+/* Widget root: sized by its container, never by the viewport. */
+.root {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+/* T-account: assets | financing. Box heights are % of the shared scale. */
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  height: 15rem;
+  min-width: 0;
+}
+
+.box {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0.125rem 0.375rem;
+  min-width: 0;
+  overflow: hidden;
+  padding-inline: 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  transition: height var(--dur-slow) var(--ease);
+}
+/* Keep tiny non-zero boxes readable (one line); readouts carry exact values. */
+.box[data-nonzero="true"] {
+  min-height: 1.375rem;
+}
+/* Short boxes: label ellipsizes, value always shows. */
+.oneLine {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.oneLine > span:last-child {
+  flex-shrink: 0;
+}
+.box + .box {
+  margin-top: 2px;
+}
+.box > span {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.aip {
+  background: color-mix(in oklab, var(--blue) 22%, transparent);
+  border-color: color-mix(in oklab, var(--blue) 55%, transparent);
+}
+.growth {
+  background: color-mix(in oklab, var(--green) 20%, transparent);
+  border-color: color-mix(in oklab, var(--green) 55%, transparent);
+}
+.debt {
+  background: color-mix(in oklab, var(--amber) 18%, transparent);
+  border-color: color-mix(in oklab, var(--amber) 55%, transparent);
+}
+.equity {
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
+  border-color: var(--line);
+}
+
+/* Value destruction (negative growth or negative equity): crimson, hatched. */
+.negative {
+  border-color: var(--red);
+  border-style: dashed;
+  color: var(--red);
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, var(--red) 22%, transparent) 0 6px,
+    color-mix(in oklab, var(--red) 8%, transparent) 6px 12px
+  );
+}
+
+@container (max-width: 480px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .readouts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .column {
+    height: 12rem;
+  }
+}

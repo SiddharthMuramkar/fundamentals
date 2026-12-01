@@ -21,7 +21,14 @@ export type EnumField<T extends string | number = string | number> = {
 
 export type BooleanField = { type: "boolean" };
 
-export type InputField = NumberField | EnumField | BooleanField;
+/** A bounded list of records, e.g. a cash-flow stream's parts. */
+export type ListField = {
+  type: "list";
+  maxItems: number;
+  item: Record<string, NumberField | EnumField>;
+};
+
+export type InputField = NumberField | EnumField | BooleanField | ListField;
 
 /** A Widget's input schema: one field per input key. */
 export type InputSchema<I> = { [K in keyof I]: InputField };
