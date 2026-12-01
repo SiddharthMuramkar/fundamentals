@@ -1,0 +1,94 @@
+lesson: 1
+title: "The Foundations of Finance"
+steps:
+  - id: s01-always-money
+    title: "It's always about money"
+    type: hook
+    slides: ["1.1"]
+    objective: "See why every business question, however qualitative, ends up in cash flows."
+    seed: >-
+      Open with a decision the learner would call non-financial (a rebrand, a hiring
+      push, a sustainability pledge) and ask where its effect finally shows up.
+      Land on finance as the measuring rod for all of business.
+
+  - id: s01-building-blocks
+    title: "The six building blocks"
+    type: concept
+    slides: ["1.1", "1.2"]
+    objective: "Name the six building blocks and the one-line idea behind each."
+    seed: >-
+      Present the six blocks as the map for the whole course, each paired with the
+      Lesson that develops it. Keep it a tour, not a lecture; the learner should
+      leave with the one-liners.
+    widget: concept-map
+
+  - id: s01-business-and-cash
+    title: "A business, seen through finance"
+    type: concept
+    slides: ["1.3", "1.4"]
+    objective: "Explain why finance values assets by their future cash flows and funds them with only debt and equity."
+    seed: >-
+      Contrast what was paid for an asset with what it will generate; introduce the
+      two-sided view (assets vs debt and equity) and why cash flows, not earnings,
+      are the yardstick. Preview the three forms of cash flow.
+    widget: balance-sheet
+
+  - id: s01-quiz-business
+    title: "Check: blocks, business, cash"
+    type: quiz
+    slides: ["1.2", "1.3", "1.4"]
+    objective: "Confirm the learner can state the building blocks and the forward-looking view of a business."
+    seed: >-
+      Mix one recall item on the building blocks with one applied item: given a
+      past investment and its changed prospects, what is it worth in finance terms?
+    widget: quiz
+
+  - id: s01-risk-and-time
+    title: "Risk and the time value of money"
+    type: concept
+    slides: ["1.5", "1.6"]
+    objective: "Explain why risk is two-sided and why a dollar today beats a dollar next year."
+    seed: >-
+      Frame risk aversion as the reason risk needs a price, using the three steps:
+      define it, decide whose view matters, measure it. Give the three intuitions
+      for time value (consumption, inflation, risk) without any formulas yet.
+
+  - id: s01-valuation-by-claim
+    title: "Valuation depends on the kind of cash flow"
+    type: interactive
+    slides: ["1.7"]
+    objective: "Match contractual, residual and contingent cash flows to how each is valued."
+    seed: >-
+      Have the learner sort example claims (a bond coupon, a dividend, a drug
+      patent payoff) into the three types and pair each with its valuation method.
+      Valuation is just present value extended.
+    widget: card-sorter
+
+  - id: s01-trading-frictions
+    title: "Markets, arbitrage and frictions"
+    type: concept
+    slides: ["1.8"]
+    objective: "Describe arbitrage and the two frictions (trading costs, taxes) that limit it."
+    seed: >-
+      Present markets as both the plumbing that funds businesses and the lab that
+      produces our data. Arbitrage is the investor's dream of no money, no risk,
+      and profit; costs and taxes are what get in the way.
+
+  - id: s01-quiz-risk-value
+    title: "Check: risk, time, valuation, markets"
+    type: quiz
+    slides: ["1.5", "1.6", "1.7", "1.8"]
+    objective: "Confirm the learner can link risk, time value and valuation, and explain what limits arbitrage."
+    seed: >-
+      Include one item asking which valuation approach fits a given claim, and one
+      on why a claimed arbitrage might not be real.
+    widget: quiz
+
+  - id: s01-recap
+    title: "Recap: the map of the course"
+    type: recap
+    slides: ["1.2", "1.7"]
+    objective: "Restate the six building blocks and preview the next Lesson."
+    seed: >-
+      Recap the blocks as the course map and point ahead to Lesson 2, which zooms
+      in on the structure of a business.

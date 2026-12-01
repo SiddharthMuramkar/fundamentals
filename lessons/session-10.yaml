@@ -1,0 +1,109 @@
+lesson: 10
+title: "Inflation, the Hidden Tax"
+steps:
+  - id: s10-hidden-tax
+    title: "$502,417 or $33,953?"
+    type: hook
+    slides: ["10.9"]
+    objective: "Feel how much inflation hides in a long-run return."
+    seed: >-
+      $100 put into US stocks in 1928 grew to about $502k by 2019. Ask the learner
+      to guess what that's worth in 1928 dollars before revealing $33,953.
+
+  - id: s10-what-is-inflation
+    title: "What inflation is, and isn't"
+    type: concept
+    slides: ["10.1"]
+    objective: "Distinguish general inflation and deflation from relative price changes, and say why finance cares."
+    seed: >-
+      Egg prices up and TV prices down can mean zero inflation, yet a heavy egg buyer
+      still feels poorer. Tie it back to time value: inflation changes what a future
+      dollar is worth.
+
+  - id: s10-measuring
+    title: "Measuring inflation, and its biases"
+    type: concept
+    slides: ["10.2", "10.3"]
+    objective: "Compare CPI, PPI and the GDP deflator, and name the sources of measurement error."
+    seed: >-
+      Each measure takes a different perspective (consumer, producer, whole
+      economy). Then cover basket choice, price sources, and the government's
+      incentive to report low numbers.
+
+  - id: s10-us-history
+    title: "A century of US inflation"
+    type: interactive
+    slides: ["10.4"]
+    objective: "Read the history of US inflation across eras and measures."
+    seed: >-
+      Let the learner explore the period table: wartime spikes, 1920s and 1930s
+      deflation, the 1970s, and calm since the mid-1980s. Ask them to explain one
+      era.
+    widget: chart-explorer
+
+  - id: s10-causes
+    title: "What causes inflation"
+    type: concept
+    slides: ["10.5"]
+    objective: "Name government spending, real growth and monetary policy as drivers of inflation."
+    seed: >-
+      Link each cause to an era from the chart they just explored; stress that
+      inflation is ultimately monetary over the long run.
+
+  - id: s10-quiz-inflation
+    title: "Check: inflation basics"
+    type: quiz
+    slides: ["10.1", "10.2", "10.3", "10.4", "10.5"]
+    objective: "Confirm the learner can tell relative price changes from inflation and pick the right measure."
+    seed: >-
+      Include one scenario item on relative prices and one on which measure suits a
+      producer.
+    widget: quiz
+
+  - id: s10-real-nominal
+    title: "Real versus nominal returns"
+    type: concept
+    slides: ["10.6", "10.7"]
+    objective: "Convert a nominal return to a real one with both the shortcut and the exact formula."
+    seed: >-
+      We live in a nominal world of wages, taxes and returns. Show where the
+      shortcut breaks down at high inflation.
+    widget: real-nominal
+
+  - id: s10-equity-returns
+    title: "US equities: nominal and real"
+    type: interactive
+    slides: ["10.8", "10.9"]
+    objective: "Compare nominal and real equity returns by decade and quantify the cumulative effect of inflation."
+    seed: >-
+      Let the learner switch between the decade table and the $100-since-1928 curve.
+      The 1970s and 2000s are where real returns vanished.
+    widget: chart-explorer
+
+  - id: s10-real-cash-flows
+    title: "Real growth rates and real cash flows"
+    type: example
+    slides: ["10.10"]
+    objective: "Convert nominal growth rates and future cash flows into real terms."
+    seed: >-
+      Take a nominal cash flow forecast and deflate each year by (1+inflation)^t,
+      and convert a nominal growth rate. This foreshadows currency consistency in
+      Lesson 12.
+    widget: real-nominal
+
+  - id: s10-quiz-real
+    title: "Check: real versus nominal"
+    type: quiz
+    slides: ["10.6", "10.7", "10.8", "10.9", "10.10"]
+    objective: "Confirm the learner can convert returns, growth rates and cash flows between nominal and real."
+    seed: >-
+      Include one exact real-return calculation and one real cash flow in year 3.
+    widget: quiz
+
+  - id: s10-recap
+    title: "Recap: the hidden tax"
+    type: recap
+    slides: ["10.7", "10.9"]
+    objective: "Restate what inflation is, how it's measured, and how to convert nominal to real."
+    seed: >-
+      Recap and preview Lesson 11: inflation is half of what an interest rate is.

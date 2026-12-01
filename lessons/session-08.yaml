@@ -1,0 +1,111 @@
+lesson: 8
+title: "Valuing Residual Claims (Equity)"
+steps:
+  - id: s08-con-ed
+    title: "Is Con Ed worth $70?"
+    type: hook
+    slides: ["8.5"]
+    objective: "Ask whether a stock price can be checked against its cash flows."
+    seed: >-
+      Con Ed trades at $70, pays $4 a share in dividends and grows slowly. Ask the
+      learner whether $70 is cheap or expensive, and how they would even decide.
+
+  - id: s08-two-ways
+    title: "Two routes to equity value"
+    type: concept
+    slides: ["8.1", "8.2", "8.7"]
+    objective: "Contrast equity valuation (equity cash flows at the cost of equity) with firm valuation (firm cash flows at the cost of capital, minus debt)."
+    seed: >-
+      Use the financial balance sheet from Lesson 2: highlight only the equity box
+      for one route and the whole right-hand side for the other.
+    widget: balance-sheet
+
+  - id: s08-equity-cash-flows
+    title: "Equity cash flows: dividends and FCFE"
+    type: concept
+    slides: ["8.3"]
+    objective: "Define dividends and free cash flow to equity, including the effect of net debt."
+    seed: >-
+      FCFE is potential dividends: what's left after operating expenses, interest,
+      net debt payments and reinvestment. Show how borrowing more temporarily
+      raises it.
+
+  - id: s08-cost-of-equity
+    title: "The cost of equity"
+    type: concept
+    slides: ["8.4"]
+    objective: "Explain the cost of equity as the marginal investor's required return."
+    seed: >-
+      Tie back to the CAPM and the marginal investor from Lesson 5; different
+      investors may disagree, but the marginal one sets the price.
+    widget: beta-capm
+
+  - id: s08-quiz-equity
+    title: "Check: equity building blocks"
+    type: quiz
+    slides: ["8.1", "8.2", "8.3", "8.4", "8.7"]
+    objective: "Confirm the learner can match cash flows to discount rates and define FCFE."
+    seed: >-
+      Use a mismatch item (FCFE discounted at the cost of capital: what's wrong?)
+      and one FCFE calculation.
+    widget: quiz
+
+  - id: s08-con-ed-ddm
+    title: "Valuing Con Ed: dividends and FCFE"
+    type: example
+    slides: ["8.5", "8.6"]
+    objective: "Value a stable-growth stock with the growing-perpetuity model using dividends and then FCFE."
+    seed: >-
+      Reproduce $68.00 from dividends and $72.25 from FCFE, then discuss what the
+      gap says about whether Con Ed pays out what it can afford. Answer the hook.
+    widget: dcf-builder
+
+  - id: s08-firm-cash-and-wacc
+    title: "Cash flow to the firm and the cost of capital"
+    type: concept
+    slides: ["8.7", "8.8", "8.9"]
+    objective: "Define cash flow to the firm and compute the cost of capital as a weighted average with after-tax debt."
+    seed: >-
+      Cash flow to the firm is pre-debt but after taxes and reinvestment. Let the
+      learner set the debt ratio, tax rate and the two costs, and watch the
+      weighted average move.
+    widget: wacc-calc
+
+  - id: s08-dcf-determinants
+    title: "The four determinants of value"
+    type: interactive
+    slides: ["8.10"]
+    objective: "Identify cash flows, growth, the length of high growth and the discount rate as the levers of DCF value."
+    seed: >-
+      Give the learner a simple two-stage DCF and let them pull each lever, ending
+      with the terminal value. Ask which lever moves value most.
+    widget: dcf-builder
+
+  - id: s08-consistency
+    title: "Valuation consistency"
+    type: concept
+    slides: ["8.11"]
+    objective: "Explain why the equity and firm routes should agree and why they often don't in practice."
+    seed: >-
+      Consistent cash flows, debt ratios and risk give the same equity value either
+      way. Show one mismatch (debt ratio assumptions) that breaks it.
+    widget: dcf-builder
+
+  - id: s08-quiz-valuation
+    title: "Check: valuing equity"
+    type: quiz
+    slides: ["8.5", "8.6", "8.8", "8.9", "8.10", "8.11"]
+    objective: "Confirm the learner can value a stable-growth stock and compute a cost of capital."
+    seed: >-
+      Include one growing-perpetuity valuation with new inputs and one cost of
+      capital calculation.
+    widget: quiz
+
+  - id: s08-recap
+    title: "Recap: valuing what's left over"
+    type: recap
+    slides: ["8.1", "8.10"]
+    objective: "Restate both valuation routes and the four determinants of value."
+    seed: >-
+      Recap and preview Lesson 9, where the third claim type, contingent claims,
+      calls for option pricing.

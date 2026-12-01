@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* `light:` variant for the rare theme-specific tweak (prefer tokens). */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* ------------------------------------------------------------------
+ * Tokens. Dark is the default; [data-theme="light"] overrides.
+ * Components never use raw hex: use the Tailwind names mapped in
+ * @theme below (bg-paper, text-ink, border-rule, text-blue, ...).
+ * Accent contract: blue = selection/curves/primary controls,
+ * green = upside/positive cash flow, amber = risk premium/discount
+ * rate/Detour, red = loss/spread widening/value destruction.
+ * ------------------------------------------------------------------ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0b0d12;
+  --frame: #11141b;
+  --wash: #161a22;
+  --raised: #1b2029;
+  --rule: #232833;
+  --line: #343b49;
+  --ink: #f2f3f5;
+  --ink-2: #c9ced6;
+  --muted: #8f98a8;
+  --faint: #5b6372;
+  --blue: #6b97ff;
+  --green: #3ccb92;
+  --amber: #f0b35a;
+  --red: #ff7a7a;
+  --on-blue: #0b0d12;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --frame: #f4f1ea;
+  --wash: #f5f6f8;
+  --raised: #ffffff;
+  --rule: #e2e5ea;
+  --line: #c9ced6;
+  --ink: #0b0d12;
+  --ink-2: #2a2f3a;
+  --muted: #555d6b;
+  --faint: #8a93a3;
+  --blue: #1f4fd6;
+  --green: #0a7347;
+  --amber: #8f5300;
+  --red: #b8232a;
+  --on-blue: #ffffff;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-frame: var(--frame);
+  --color-wash: var(--wash);
+  --color-raised: var(--raised);
+  --color-rule: var(--rule);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-blue: var(--blue);
+  --color-green: var(--green);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-on-blue: var(--on-blue);
+
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid type scale */
+  --text-hero: clamp(2.75rem, 6.5vw, 6.25rem);
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -0.045em;
+  --text-section: clamp(2rem, 4.2vw, 3.75rem);
+  --text-section--line-height: 1;
+  --text-section--letter-spacing: -0.035em;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --container-max: 1280px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --section-y: clamp(4rem, 9vw, 8rem);
+  --dur-fast: 150ms;
+  --dur: 200ms;
+  --dur-slow: 260ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Lesson screen: locked to 100dvh, panes scroll internally, the page body never does. */
+  html:has([data-lesson-screen]),
+  body:has([data-lesson-screen]) {
+    overflow: hidden;
+    height: 100%;
+  }
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--blue) 35%, transparent);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section-y {
+    padding-block: var(--section-y);
+  }
+}
+
+@layer utilities {
+  /* Every numeral, Slide ref and NO. NN goes through this. */
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+  .display {
+    font-family: var(--font-display);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
