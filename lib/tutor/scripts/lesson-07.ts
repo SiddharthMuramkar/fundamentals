@@ -12,7 +12,7 @@ import {
   type BondPricerInputs,
   type QuizProps,
 } from "@/lib/widget-math";
-import type { TutorRequest, WidgetSnapshot } from "../source";
+import type { SuggestedDetour, TutorRequest, WidgetSnapshot } from "../source";
 import type { ScriptEntry, TutorScript } from "../scripted";
 
 /*
@@ -25,15 +25,13 @@ import type { ScriptEntry, TutorScript } from "../scripted";
  * that spans the Step change. Detours never set `stepId` or Stage operations.
  */
 
-type Detour = { id: string; text: string };
-
 /** Hero Detour chip (id → text). */
 export const LESSON_07_DETOURS = {
   "lower-coupon": "Wait — why does a lower coupon move more?",
 } as const;
 
 /** Suggested Detour chips per Step, in display order. */
-export const LESSON_07_STEP_DETOURS: Record<string, readonly Detour[]> = {
+export const LESSON_07_STEP_DETOURS: Record<string, readonly SuggestedDetour[]> = {
   "s07-promise": [{ id: "who-promises", text: "Does it matter who makes the promise?" }],
   "s07-contractual-default": [{ id: "print-currency", text: "Why can't every government be default-free?" }],
   "s07-risk-free-bond": [{ id: "above-par", text: "Why does it sell for more than $1,000?" }],

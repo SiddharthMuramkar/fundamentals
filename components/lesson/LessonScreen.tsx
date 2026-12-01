@@ -15,7 +15,7 @@ import { SPLIT_DEFAULT, SPLIT_MAX, SPLIT_MIN, splitAfterKey, splitFromPointer } 
 import type { Slide } from "@/lib/slides/parse";
 import { applyStageOps, EMPTY_STAGE, learnerEditedInputs, type StageState, type WidgetInputs } from "@/lib/stage/stage";
 import { actionChipText } from "@/lib/tutor/chips";
-import { suggestedDetours, tutorSourceFor } from "@/lib/tutor/registry";
+import { suggestedDetours, tutorSourceFor } from "@/lib/tutor/lesson-tutors";
 import type { TutorTrigger, TutorTurn, WidgetAction } from "@/lib/tutor/source";
 import { StagePane, type StageWidgetRenderer } from "./StagePane";
 import { StepRail } from "./StepRail";

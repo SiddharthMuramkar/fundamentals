@@ -16,6 +16,9 @@ export type TutorTrigger =
   /** One of the four Widget Actions (#3), defined with the Widget contract. */
   | { kind: "widget_action"; action: WidgetAction };
 
+/** A suggested Detour chip: trigger id + the learner's question. */
+export type SuggestedDetour = { id: string; text: string };
+
 /** Learner inputs + changes since the tutor's last Turn. Never computed results. */
 export type WidgetSnapshot = {
   widget: string;

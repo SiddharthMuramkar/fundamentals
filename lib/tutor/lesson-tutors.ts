@@ -1,9 +1,6 @@
 import { createScriptedTutor } from "./scripted";
 import { LESSON_07_SCRIPT, LESSON_07_STEP_DETOURS } from "./scripts/lesson-07";
-import type { TutorSource } from "./source";
-
-/** A suggested Detour chip: trigger id + the learner's question. */
-export type SuggestedDetour = { id: string; text: string };
+import type { SuggestedDetour, TutorSource } from "./source";
 
 type LessonTutor = { source: TutorSource; detours: Record<string, readonly SuggestedDetour[]> };
 
