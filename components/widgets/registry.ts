@@ -5,9 +5,11 @@
  */
 import { BOND_PRICER_DEFAULTS, BOND_PRICER_PRESETS, BOND_PRICER_TARGETS, DAMODARAN_BOND_PRESET } from "@/lib/widget-math";
 import { BondPricer, type BondPricerProps } from "./bond-pricer/BondPricer";
+import { PayoffDiagram, type PayoffDiagramProps } from "./payoff-diagram/PayoffDiagram";
 import { BALANCE_SHEET_DEFAULTS, BALANCE_SHEET_PRESETS, BALANCE_SHEET_TARGETS, DAMODARAN_BALANCE_SHEET_PRESET } from "@/lib/widget-math";
 import { BalanceSheet, type BalanceSheetProps } from "./balance-sheet/BalanceSheet";
 import type { WidgetDefinition } from "./types";
+import { DAMODARAN_PAYOFF_PRESET, PAYOFF_DIAGRAM_DEFAULTS, PAYOFF_DIAGRAM_PRESETS, PAYOFF_DIAGRAM_TARGETS } from "@/lib/widget-math";
 
 function defineWidget<P, I>(def: WidgetDefinition<P, I>): WidgetDefinition<P, I> {
   return def;
@@ -23,6 +25,15 @@ export const WIDGETS = {
     damodaranInputs: BOND_PRICER_PRESETS[DAMODARAN_BOND_PRESET].inputs,
     targets: BOND_PRICER_TARGETS,
   }),
+  "payoff-diagram": defineWidget<PayoffDiagramProps, typeof PAYOFF_DIAGRAM_DEFAULTS>({
+    id: "payoff-diagram",
+    title: "Payoff diagram",
+    component: PayoffDiagram,
+    defaultProps: {},
+    defaultInputs: PAYOFF_DIAGRAM_DEFAULTS,
+    damodaranInputs: PAYOFF_DIAGRAM_PRESETS[DAMODARAN_PAYOFF_PRESET].inputs,
+    targets: PAYOFF_DIAGRAM_TARGETS,
+  }),
   "balance-sheet": defineWidget<BalanceSheetProps, typeof BALANCE_SHEET_DEFAULTS>({
     id: "balance-sheet",
     title: "Balance sheet",
@@ -36,4 +47,4 @@ export const WIDGETS = {
 
 export type WidgetId = keyof typeof WIDGETS;
 
-export const PLAYGROUND_WIDGETS: readonly WidgetId[] = ["bond-pricer", "balance-sheet"];
+export const PLAYGROUND_WIDGETS: readonly WidgetId[] = ["bond-pricer", "payoff-diagram", "balance-sheet"];

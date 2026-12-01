@@ -1,20 +1,12 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { ButtonLink, Chip, Dialog, Pill, TwoToneHeading, type Tone } from "@/components/ui";
-import type { Lesson, StepType } from "@/lib/lessons/catalog";
+import { ButtonLink, Chip, Dialog, Pill, TwoToneHeading } from "@/components/ui";
+import type { Lesson } from "@/lib/lessons/catalog";
+import { STEP_TONE } from "@/lib/lessons/step-tone";
 import { CATEGORIES, type Category } from "@/lib/lessons/meta";
 
 type Filter = "All" | Category;
-
-const STEP_TONE: Record<StepType, Tone> = {
-  hook: "amber",
-  concept: "neutral",
-  interactive: "blue",
-  example: "green",
-  quiz: "red",
-  recap: "neutral",
-};
 
 const lessonNo = (n: number) => `NO. ${String(n).padStart(2, "0")}`;
 
