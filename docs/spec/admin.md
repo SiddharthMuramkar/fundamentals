@@ -1,6 +1,6 @@
 # Admin
 
-Decided in **Admin identity and usage data** (wayfinder ticket #6). Builds on ADR 0003 (invite-only access with our own disable flag). Takes the per-Turn usage that **Tutor turn pipeline** persists as a fixed input. Per-user caps and their overrides belong to **Rate limits and cost budget** (#24), not here.
+Decided in **Admin identity and usage data** (wayfinder ticket #6). Builds on ADR 0003 (invite-only access with our own disable flag). Takes the per-Turn usage that **Tutor turn pipeline** persists as a fixed input. Per-user caps and their overrides are specified in `docs/spec/rate-limits.md` (**Rate limits and cost budget**, #24). That spec also adds the `users.dailyCapUsd` override, the Daily Cap column and the month-to-date totals to the pages below.
 
 ## Owner identity
 

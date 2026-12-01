@@ -105,7 +105,7 @@ The tutor calls `grade_quiz`, writes the feedback, and calls `update_lesson_prog
 
 ## Persistence
 
-- **At turn start**: the learner message, with its text or action, snapshot, and `stepId`.
+- **At turn start**: the learner message, with its text or action, snapshot, and `stepId`. The Turn row is created with status `running`, which the concurrency limit in `docs/spec/rate-limits.md` reads.
 - **As each stage op is applied**: the validated tool call and the A2UI it produced, whatever status the Turn ends with. An op that was never applied (e.g. after Stop) is not stored.
 - **At turn end**:
   - the tutor message parts, with their `stepId`
@@ -113,7 +113,7 @@ The tutor calls `grade_quiz`, writes the feedback, and calls `update_lesson_prog
   - quiz keys, grading hints and `grade_quiz` records
   - usage (input, cached, output and reasoning tokens), cost and latency
   - model, effort and `promptVersion`
-  - status: `ok`, `failed` or `stopped`
+  - status: `ok`, `failed` or `stopped` (replacing `running`)
 - Reasoning summaries are not stored.
 
 ## Stage restore

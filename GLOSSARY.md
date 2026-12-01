@@ -75,3 +75,13 @@ _Avoid_: Student, user (when meaning the person learning)
 **Guest**:
 A signed-out visitor using the scripted Lesson 7 preview; nothing is saved and no Turn is billed.
 _Avoid_: Anonymous user, visitor
+
+## Usage
+
+**Daily Cap**:
+The most a Learner's Turns may cost in one calendar day. Once it is reached, the tutor stops taking that Learner's Turns until the next day. The Owner can set it per Learner, and the Owner is exempt from it.
+_Avoid_: Quota, budget, allowance
+
+**Global Cap**:
+The most all Learners' Turns together may cost in one calendar month. Once it is reached, the tutor is paused for everyone except the Owner until the month resets.
+_Avoid_: Spend limit, budget
