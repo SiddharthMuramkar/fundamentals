@@ -3,7 +3,15 @@
  * lessons/*.yaml); a rename happens here only. The Playground renders its tab
  * rail from `PLAYGROUND_WIDGETS` in order; later tickets append to it.
  */
-import { BOND_PRICER_DEFAULTS, BOND_PRICER_PRESETS, BOND_PRICER_TARGETS, DAMODARAN_BOND_PRESET } from "@/lib/widget-math";
+import {
+  BOND_PRICER_DEFAULTS,
+  BOND_PRICER_INPUT_LABELS,
+  BOND_PRICER_PRESETS,
+  BOND_PRICER_TARGET_LABELS,
+  BOND_PRICER_TARGETS,
+  bondPricerSchema,
+  DAMODARAN_BOND_PRESET,
+} from "@/lib/widget-math";
 import { BondPricer, type BondPricerProps } from "./bond-pricer/BondPricer";
 import { PayoffDiagram, type PayoffDiagramProps } from "./payoff-diagram/PayoffDiagram";
 import {
@@ -16,8 +24,16 @@ import {
 import { CashFlowTimeline, type CashFlowTimelineProps } from "./cash-flow-timeline/CashFlowTimeline";
 import { BALANCE_SHEET_DEFAULTS, BALANCE_SHEET_PRESETS, BALANCE_SHEET_TARGETS, DAMODARAN_BALANCE_SHEET_PRESET } from "@/lib/widget-math";
 import { BalanceSheet, type BalanceSheetProps } from "./balance-sheet/BalanceSheet";
-import { DAMODARAN_QUIZ_PRESET, LESSON_07_PRICING_QUIZ, QUIZ_DEFAULTS, QUIZ_PRESETS, QUIZ_TARGETS, type QuizInputs } from "@/lib/widget-math";
-import { Quiz, type QuizProps } from "./quiz/Quiz";
+import {
+  DAMODARAN_QUIZ_PRESET,
+  LESSON_07_PRICING_QUIZ,
+  QUIZ_DEFAULTS,
+  QUIZ_INPUT_LABELS,
+  QUIZ_PRESETS,
+  QUIZ_TARGETS,
+  type QuizInputs,
+} from "@/lib/widget-math";
+import { Quiz, quizActionLabels, type QuizProps } from "./quiz/Quiz";
 import type { WidgetDefinition } from "./types";
 import { DAMODARAN_PAYOFF_PRESET, PAYOFF_DIAGRAM_DEFAULTS, PAYOFF_DIAGRAM_PRESETS, PAYOFF_DIAGRAM_TARGETS } from "@/lib/widget-math";
 
@@ -34,6 +50,8 @@ export const WIDGETS = {
     defaultInputs: BOND_PRICER_DEFAULTS,
     damodaranInputs: BOND_PRICER_PRESETS[DAMODARAN_BOND_PRESET].inputs,
     targets: BOND_PRICER_TARGETS,
+    actionLabels: () => BOND_PRICER_TARGET_LABELS,
+    snapshotFormat: { schema: bondPricerSchema, labels: BOND_PRICER_INPUT_LABELS },
   }),
   "payoff-diagram": defineWidget<PayoffDiagramProps, typeof PAYOFF_DIAGRAM_DEFAULTS>({
     id: "payoff-diagram",
@@ -70,9 +88,14 @@ export const WIDGETS = {
     defaultInputs: QUIZ_DEFAULTS,
     damodaranInputs: QUIZ_PRESETS[DAMODARAN_QUIZ_PRESET].inputs,
     targets: QUIZ_TARGETS,
+    actionLabels: (props) => quizActionLabels(props.questions ?? []),
+    snapshotFormat: { schema: {}, labels: QUIZ_INPUT_LABELS },
   }),
 } as const;
 
 export type WidgetId = keyof typeof WIDGETS;
 
 export const PLAYGROUND_WIDGETS: readonly WidgetId[] = ["bond-pricer", "payoff-diagram", "cash-flow-timeline", "balance-sheet", "quiz"];
+
+/** True for ids in the registry (tutor JSON may name others). */
+export const isWidgetId = (id: string): id is WidgetId => id in WIDGETS;

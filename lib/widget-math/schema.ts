@@ -1,3 +1,5 @@
+import type { SlideRef } from "@/lib/slides/parse";
+
 /**
  * Input schema vocabulary shared by every Widget. The same ranges drive the
  * UI controls now and server-side clamping later (ADR 0001).
@@ -37,7 +39,7 @@ export type InputSchema<I> = { [K in keyof I]: InputField };
 export type Preset<I, E> = {
   label: string;
   /** Slide ref, e.g. "7.10". */
-  slide: string;
+  slide: SlideRef;
   inputs: I;
   /** Values the Slide states; golden tests check the math reproduces them. */
   expect: E;

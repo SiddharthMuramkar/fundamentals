@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { triggerKey, type TutorRequest } from "@/lib/tutor/source";
 import { createScriptedTutor, resolveScriptedTurn, type TutorScript } from "@/lib/tutor/scripted";
-import { parseTurnText } from "@/lib/tutor/turn-text";
+import { parseTurnText, spokenTurnText } from "@/lib/tutor/turn-text";
 import { LESSON_07_SCRIPT } from "@/lib/tutor/scripts/lesson-07";
 import { BOND_PRICER_DEFAULTS } from "@/lib/widget-math";
 
@@ -28,7 +28,12 @@ describe("triggerKey", () => {
     expect(triggerKey({ kind: "widget_action", action: { type: "continue" } })).toBe("continue");
     expect(triggerKey({ kind: "widget_action", action: { type: "submit_quiz", answers: {} } })).toBe("submit_quiz");
     expect(triggerKey({ kind: "widget_action", action: { type: "choose", optionId: "b" } })).toBe("choose:b");
-    expect(triggerKey({ kind: "message", text: "hi" })).toBe("message");
+  });
+});
+
+describe("spokenTurnText", () => {
+  it("reads Citation markers as plain Slide refs for screen readers", () => {
+    expect(spokenTurnText("See [Slide 7.5] and [Slide 7.10].")).toBe("See Slide 7.5 and Slide 7.10.");
   });
 });
 

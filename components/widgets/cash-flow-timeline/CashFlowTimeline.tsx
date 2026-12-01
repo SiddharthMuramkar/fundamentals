@@ -21,6 +21,7 @@ import { useDebouncedValue } from "../hooks";
 import type { WidgetComponentProps } from "../types";
 import { TimelineChart } from "./TimelineChart";
 import styles from "./CashFlowTimeline.module.css";
+import { PresetFooter } from "../PresetFooter";
 
 /** Tutor-owned props. None yet: the catalog's `view: pv|fv` can land here later. */
 export type CashFlowTimelineProps = Record<string, never>;
@@ -252,19 +253,12 @@ export function CashFlowTimeline({ inputs, onInputsChange }: WidgetComponentProp
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={() => onInputsChange(structuredClone(CASH_FLOW_TIMELINE_PRESETS[DAMODARAN_TIMELINE_PRESET].inputs) as CashFlowTimelineInputs)}
-        >
-          {"Load Damodaran's Example"}
-        </Button>
-        <Button size="sm" variant="ghost" onClick={() => onInputsChange(structuredClone(CASH_FLOW_TIMELINE_DEFAULTS))}>
-          Reset
-        </Button>
+      <PresetFooter
+        onLoadExample={() => onInputsChange(structuredClone(CASH_FLOW_TIMELINE_PRESETS[DAMODARAN_TIMELINE_PRESET].inputs) as CashFlowTimelineInputs)}
+        onReset={() => onInputsChange(structuredClone(CASH_FLOW_TIMELINE_DEFAULTS))}
+      >
         <span className="num ml-auto text-xs text-muted">Slides 6.4–6.10</span>
-      </div>
+      </PresetFooter>
 
       <div aria-live="polite" className="sr-only">
         {announcement}

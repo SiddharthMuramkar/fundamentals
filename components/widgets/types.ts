@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import type { SnapshotFormat } from "@/lib/tutor/snapshot";
 
 /**
  * The 4 Widget Actions (#3). Each starts a tutor Turn; adding one is a spec
@@ -39,4 +40,8 @@ export type WidgetDefinition<P = unknown, I = unknown> = {
   damodaranInputs: I;
   /** Stable explainable target ids (`kind:id`). */
   targets: readonly string[];
+  /** Learner chip labels for Widget Actions ("▸ Explain this: <label>"), by target or option id. */
+  actionLabels?: (props: P) => Partial<Record<string, string>>;
+  /** How the Widget Snapshot readout names and formats this Widget's inputs. */
+  snapshotFormat?: SnapshotFormat;
 };

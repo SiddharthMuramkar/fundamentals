@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { WidgetInputs } from "@/lib/stage/stage";
+import type { WidgetId, WidgetInputs } from "@/lib/stage/stage";
 import type { WidgetSnapshot } from "@/lib/tutor/source";
 import { afterTurn, commitInputs, startSnapshotLog, toSnapshot, type SnapshotLog } from "@/lib/tutor/snapshot";
 
@@ -18,11 +18,12 @@ type Options = {
  *
  * - `log` / `dropped`: what the readout shows (input diffs only).
  * - `beginTurn()`: flushes pending edits, returns the Snapshot to send with a
- *   Turn, and restarts the log (edits during streaming ride the next Turn).
+ *   Turn (null with no Widget), and restarts the log (edits during streaming
+ *   ride the next Turn).
  * - `commitTutorInputs(inputs)`: log a tutor patch_widget, tagged "(tutor)".
  * - `reset(inputs)`: a new Widget (show_widget): fresh baseline, empty log.
  */
-export function useWidgetSnapshot(widget: string, inputs: WidgetInputs, { stageVersion = 0, delay = 600 }: Options = {}) {
+export function useWidgetSnapshot(widget: WidgetId | null, inputs: WidgetInputs, { stageVersion = 0, delay = 600 }: Options = {}) {
   const [state, setState] = useState<SnapshotLog>(() => startSnapshotLog(inputs));
   const stateRef = useRef(state);
   const inputsRef = useRef(inputs);
@@ -39,7 +40,8 @@ export function useWidgetSnapshot(widget: string, inputs: WidgetInputs, { stageV
     return () => clearTimeout(id);
   }, [key, delay, update]);
 
-  const beginTurn = useCallback((): WidgetSnapshot => {
+  const beginTurn = useCallback((): WidgetSnapshot | null => {
+    if (widget === null) return null;
     const flushed = commitInputs(stateRef.current, inputsRef.current);
     const snapshot = toSnapshot(flushed, { widget, stageVersion, inputs: inputsRef.current });
     update(afterTurn(flushed));

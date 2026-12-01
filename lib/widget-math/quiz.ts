@@ -4,6 +4,7 @@
  */
 
 import { bondPrice } from "./bond";
+import type { SlideRef } from "@/lib/slides/parse";
 import type { Preset } from "./schema";
 
 /** Multiple choice: exact option-id match. */
@@ -48,7 +49,7 @@ type QuestionBase = {
   id: string;
   prompt: string;
   /** Slide ref the worked answer cites, e.g. "7.6". */
-  slide?: string;
+  slide?: SlideRef;
   /** Worked answer shown by `Explain this` after grading. */
   explanation?: string;
   /** Short name for learner chips ("▸ Explain this: <label>"). */
@@ -122,8 +123,32 @@ export function gradingHint(grade: QuizGrade, at: { quizId: string; scored: bool
 /** Tutor-owned props (catalog): the questions, and whether this check counts toward mastery. */
 export type QuizProps = { quizId: string; questions: readonly QuizQuestion[]; scored: boolean };
 
-/** Learner-owned inputs: one answer per question id (option id or typed number text; "" = blank). */
-export type QuizInputs = Record<string, string>;
+/**
+ * Learner-owned inputs: one answer per question id (option id or typed number
+ * text; "" = blank), plus `submitted: "yes"` once the learner submits. The
+ * grade shows only while `submitted` is "yes", so a host replaying inputs
+ * reproduces the feedback; editing an answer sets it back to "no" (explicitly,
+ * since hosts merge input patches). `submitted` is a reserved key, never a
+ * question id.
+ */
+export type QuizInputs = Record<string, string> & { submitted?: "yes" | "no" };
+
+/** The inputs after Submit quiz: the same answers, marked submitted. */
+export function quizSubmitted(inputs: QuizInputs): QuizInputs {
+  return { ...inputs, submitted: "yes" };
+}
+
+/** The inputs after the learner answers `questionId`: any previous submit no longer applies. */
+export function quizAnswered(inputs: QuizInputs, questionId: string, answer: string): QuizInputs {
+  return { ...inputs, [questionId]: answer, submitted: "no" };
+}
+
+/** The grade the Widget shows: null until the inputs record a submit. */
+export function quizGrade(questions: readonly QuizQuestion[], inputs: QuizInputs): QuizGrade | null {
+  if (inputs.submitted !== "yes") return null;
+  const { submitted: _, ...answers } = inputs;
+  return gradeQuiz(questions, answers);
+}
 
 /** Slide 7.10's BBB bond: 3% coupon, 10 years, 2.5% risk-free + 1.75% spread (computed, not copied). */
 const BBB_PRICE = bondPrice({ coupon: 0.03, face: 1000, maturity: 10, yield: 0.025 + 0.0175 });
@@ -163,7 +188,7 @@ export const LESSON_07_PRICING_QUIZ = {
   ],
 } as const satisfies QuizProps;
 
-export const QUIZ_DEFAULTS: QuizInputs = { q1: "", q2: "" };
+export const QUIZ_DEFAULTS: QuizInputs = { q1: "", q2: "", submitted: "no" };
 
 /** Slide 7.9's 2015 BB+ spread (2.75%) on the same 3% 10-year bond: a rating lookup, then pricing. */
 const BB_PLUS_PRICE = bondPrice({ coupon: 0.03, face: 1000, maturity: 10, yield: 0.025 + 0.0275 });
@@ -225,4 +250,4 @@ export const QUIZ_TARGETS = LESSON_07_PRICING_QUIZ.questions.map((q) => `questio
 export const QUIZ_TARGET_LABELS: Record<string, string> = { "question:q1": "rate-sensitivity ranking", "question:q2": "BBB bond price" };
 
 /** Widget Snapshot readout names. */
-export const QUIZ_INPUT_LABELS: Record<string, string> = { q1: "ranking", q2: "BBB price" };
+export const QUIZ_INPUT_LABELS: Record<string, string> = { q1: "ranking", q2: "BBB price", submitted: "submitted" };
