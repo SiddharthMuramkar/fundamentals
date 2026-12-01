@@ -6,6 +6,14 @@
 import { BOND_PRICER_DEFAULTS, BOND_PRICER_PRESETS, BOND_PRICER_TARGETS, DAMODARAN_BOND_PRESET } from "@/lib/widget-math";
 import { BondPricer, type BondPricerProps } from "./bond-pricer/BondPricer";
 import { PayoffDiagram, type PayoffDiagramProps } from "./payoff-diagram/PayoffDiagram";
+import {
+  CASH_FLOW_TIMELINE_DEFAULTS,
+  CASH_FLOW_TIMELINE_PRESETS,
+  CASH_FLOW_TIMELINE_TARGETS,
+  DAMODARAN_TIMELINE_PRESET,
+  type CashFlowTimelineInputs,
+} from "@/lib/widget-math";
+import { CashFlowTimeline, type CashFlowTimelineProps } from "./cash-flow-timeline/CashFlowTimeline";
 import type { WidgetDefinition } from "./types";
 import { DAMODARAN_PAYOFF_PRESET, PAYOFF_DIAGRAM_DEFAULTS, PAYOFF_DIAGRAM_PRESETS, PAYOFF_DIAGRAM_TARGETS } from "@/lib/widget-math";
 
@@ -32,8 +40,17 @@ export const WIDGETS = {
     damodaranInputs: PAYOFF_DIAGRAM_PRESETS[DAMODARAN_PAYOFF_PRESET].inputs,
     targets: PAYOFF_DIAGRAM_TARGETS,
   }),
+  "cash-flow-timeline": defineWidget<CashFlowTimelineProps, CashFlowTimelineInputs>({
+    id: "cash-flow-timeline",
+    title: "Time value",
+    component: CashFlowTimeline,
+    defaultProps: {},
+    defaultInputs: CASH_FLOW_TIMELINE_DEFAULTS,
+    damodaranInputs: CASH_FLOW_TIMELINE_PRESETS[DAMODARAN_TIMELINE_PRESET].inputs,
+    targets: CASH_FLOW_TIMELINE_TARGETS,
+  }),
 } as const;
 
 export type WidgetId = keyof typeof WIDGETS;
 
-export const PLAYGROUND_WIDGETS: readonly WidgetId[] = ["bond-pricer", "payoff-diagram"];
+export const PLAYGROUND_WIDGETS: readonly WidgetId[] = ["bond-pricer", "payoff-diagram", "cash-flow-timeline"];
