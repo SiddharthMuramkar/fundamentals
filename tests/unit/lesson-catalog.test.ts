@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getLesson, loadLessonCatalog } from "@/lib/lessons/catalog";
+import { collapseStepTypes } from "@/lib/lessons/steps";
 
 // Reference counts from spec #8 (derived from lessons/session-NN.yaml).
 const STEP_COUNTS = [9, 10, 9, 10, 12, 12, 12, 11, 12, 11, 11, 11];
@@ -58,5 +59,15 @@ describe("loadLessonCatalog (Lesson Plan YAMLs -> typed catalog)", () => {
 
   it("returns undefined for a Lesson that does not exist", () => {
     expect(getLesson(13)).toBeUndefined();
+  });
+});
+
+describe("collapseStepTypes (hero Step pills)", () => {
+  it("collapses Lesson 7's consecutive Step types in order", () => {
+    const groups = collapseStepTypes(getLesson(7)!.steps);
+    expect(groups.map((g) => g.type)).toEqual([
+      "hook", "concept", "example", "interactive", "quiz", "concept", "example", "concept", "quiz", "recap",
+    ]);
+    expect(groups[3].stepIds).toEqual(["s07-ytm", "s07-convexity", "s07-propositions"]);
   });
 });
