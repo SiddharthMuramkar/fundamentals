@@ -5,6 +5,8 @@
  */
 import { BOND_PRICER_DEFAULTS, BOND_PRICER_PRESETS, BOND_PRICER_TARGETS, DAMODARAN_BOND_PRESET } from "@/lib/widget-math";
 import { BondPricer, type BondPricerProps } from "./bond-pricer/BondPricer";
+import { BALANCE_SHEET_DEFAULTS, BALANCE_SHEET_PRESETS, BALANCE_SHEET_TARGETS, DAMODARAN_BALANCE_SHEET_PRESET } from "@/lib/widget-math";
+import { BalanceSheet, type BalanceSheetProps } from "./balance-sheet/BalanceSheet";
 import type { WidgetDefinition } from "./types";
 
 function defineWidget<P, I>(def: WidgetDefinition<P, I>): WidgetDefinition<P, I> {
@@ -21,8 +23,17 @@ export const WIDGETS = {
     damodaranInputs: BOND_PRICER_PRESETS[DAMODARAN_BOND_PRESET].inputs,
     targets: BOND_PRICER_TARGETS,
   }),
+  "balance-sheet": defineWidget<BalanceSheetProps, typeof BALANCE_SHEET_DEFAULTS>({
+    id: "balance-sheet",
+    title: "Balance sheet",
+    component: BalanceSheet,
+    defaultProps: {},
+    defaultInputs: BALANCE_SHEET_DEFAULTS,
+    damodaranInputs: BALANCE_SHEET_PRESETS[DAMODARAN_BALANCE_SHEET_PRESET].inputs,
+    targets: BALANCE_SHEET_TARGETS,
+  }),
 } as const;
 
 export type WidgetId = keyof typeof WIDGETS;
 
-export const PLAYGROUND_WIDGETS: readonly WidgetId[] = ["bond-pricer"];
+export const PLAYGROUND_WIDGETS: readonly WidgetId[] = ["bond-pricer", "balance-sheet"];
