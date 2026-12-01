@@ -13,7 +13,6 @@ export type { WidgetAction };
 export type TutorTrigger =
   | { kind: "enter" }
   | { kind: "detour"; id: string }
-  | { kind: "message"; text: string }
   /** One of the four Widget Actions (#3), defined with the Widget contract. */
   | { kind: "widget_action"; action: WidgetAction };
 
@@ -55,13 +54,12 @@ export interface TutorSource {
 
 /**
  * Flat trigger key (spec #8): `enter`, `explain:<targetId>`, `continue`,
- * `detour:<id>`, `submit_quiz`, plus `choose:<optionId>` and `message`.
+ * `detour:<id>`, `submit_quiz`, plus `choose:<optionId>`.
  * The scripted tutor keys its script on these.
  */
 export function triggerKey(trigger: TutorTrigger): string {
   switch (trigger.kind) {
     case "enter":
-    case "message":
       return trigger.kind;
     case "detour":
       return `detour:${trigger.id}`;

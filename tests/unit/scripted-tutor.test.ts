@@ -28,7 +28,6 @@ describe("triggerKey", () => {
     expect(triggerKey({ kind: "widget_action", action: { type: "continue" } })).toBe("continue");
     expect(triggerKey({ kind: "widget_action", action: { type: "submit_quiz", answers: {} } })).toBe("submit_quiz");
     expect(triggerKey({ kind: "widget_action", action: { type: "choose", optionId: "b" } })).toBe("choose:b");
-    expect(triggerKey({ kind: "message", text: "hi" })).toBe("message");
   });
 });
 
