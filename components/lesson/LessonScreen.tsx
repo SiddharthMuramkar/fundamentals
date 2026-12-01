@@ -48,7 +48,7 @@ export function LessonScreen({ lesson, renderWidget = renderRegistryWidget }: { 
   const source = tutorSourceFor(lesson.lesson);
   const step = lesson.steps[stepIndex];
   const live = stage.live;
-  const snapshot = useWidgetSnapshot(live?.widget ?? "", live?.inputs ?? NO_INPUTS, { stageVersion: stage.version });
+  const snapshot = useWidgetSnapshot(live?.widget ?? null, live?.inputs ?? NO_INPUTS, { stageVersion: stage.version });
 
   const setStage = useCallback((next: StageState) => {
     stageRef.current = next;
@@ -73,7 +73,7 @@ export function LessonScreen({ lesson, renderWidget = renderRegistryWidget }: { 
       lesson: lesson.lesson,
       stepId: step.id,
       trigger,
-      snapshot: stageRef.current.live ? snapshot.beginTurn() : null,
+      snapshot: snapshot.beginTurn(),
     }),
     onTurn: applyTurn,
     // With a tutor, the first render is already "streaming": the enter Turn starts on mount.

@@ -4,6 +4,7 @@
  */
 
 import { bondPrice } from "./bond";
+import type { SlideRef } from "@/lib/slides/parse";
 import type { Preset } from "./schema";
 
 /** Multiple choice: exact option-id match. */
@@ -48,7 +49,7 @@ type QuestionBase = {
   id: string;
   prompt: string;
   /** Slide ref the worked answer cites, e.g. "7.6". */
-  slide?: string;
+  slide?: SlideRef;
   /** Worked answer shown by `Explain this` after grading. */
   explanation?: string;
   /** Short name for learner chips ("▸ Explain this: <label>"). */

@@ -4,9 +4,11 @@
  * Markdown so Citations show course text exactly.
  */
 
+/** A Slide ref "N.M", always a string ("7.10" is not 7.1). */
+export type SlideRef = `${number}.${number}`;
+
 export type Slide = {
-  /** "N.M", always a string ("7.10" is not 7.1). */
-  ref: string;
+  ref: SlideRef;
   title: string;
   /** Verbatim Markdown body, trimmed. */
   excerpt: string;
@@ -19,7 +21,7 @@ const BLOCK_END = /^(##\s|<a id=|---\s*$)/;
 
 export function parseSlides(markdown: string): SlideIndex {
   const index: SlideIndex = {};
-  let current: { ref: string; title: string; lines: string[] } | null = null;
+  let current: { ref: SlideRef; title: string; lines: string[] } | null = null;
   const flush = () => {
     if (current) index[current.ref] = { ref: current.ref, title: current.title, excerpt: current.lines.join("\n").trim() };
     current = null;
@@ -28,7 +30,7 @@ export function parseSlides(markdown: string): SlideIndex {
     const m = SLIDE_HEADING.exec(line);
     if (m) {
       flush();
-      current = { ref: m[1], title: m[2].trim(), lines: [] };
+      current = { ref: m[1] as SlideRef, title: m[2].trim(), lines: [] };
     } else if (BLOCK_END.test(line)) {
       flush();
     } else if (current) {

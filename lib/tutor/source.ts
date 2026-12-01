@@ -1,5 +1,6 @@
 import type { WidgetAction } from "@/components/widgets/types";
-import type { StageOp, WidgetInputs } from "@/lib/stage/stage";
+import type { SlideRef } from "@/lib/slides/parse";
+import type { StageOp, WidgetId, WidgetInputs } from "@/lib/stage/stage";
 
 export type { WidgetAction };
 
@@ -21,7 +22,7 @@ export type SuggestedDetour = { id: string; text: string };
 
 /** Learner inputs + changes since the tutor's last Turn. Never computed results. */
 export type WidgetSnapshot = {
-  widget: string;
+  widget: WidgetId;
   /** Stage version the learner was looking at; a mismatch means a replaced Widget. */
   stageVersion: number;
   inputs: WidgetInputs;
@@ -38,8 +39,7 @@ export type TutorRequest = {
 
 export type TutorTurn = {
   text: string;
-  /** Slide refs "N.M". */
-  citations: string[];
+  citations: SlideRef[];
   stageOps: StageOp[];
   /** Step id after the Turn, when the Turn changes Step (e.g. Continue). Detours never set it. */
   stepId?: string;
