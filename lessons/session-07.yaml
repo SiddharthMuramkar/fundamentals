@@ -1,0 +1,119 @@
+lesson: 7
+title: "Valuing a Contractual Claim (Bonds)"
+steps:
+  - id: s07-promise
+    title: "What is a promise worth?"
+    type: hook
+    slides: ["7.1"]
+    objective: "Put a price on a stream of promised payments and notice what the price depends on."
+    seed: >-
+      Someone promises $30 a year for 10 years plus $1,000 at the end. Ask what the
+      learner would pay, and whether it matters who is making the promise.
+
+  - id: s07-contractual-default
+    title: "Contractual claims and default"
+    type: concept
+    slides: ["7.1", "7.2"]
+    objective: "Distinguish fixed from index-linked contractual claims, and explain when a claim is risk-free."
+    seed: >-
+      Only governments that print their own currency can be default-free, and not
+      all of them are. Contrast fixed-coupon and floating-rate bonds.
+
+  - id: s07-risk-free-bond
+    title: "Pricing a risk-free bond"
+    type: example
+    slides: ["7.3"]
+    objective: "Price a fixed-rate risk-free bond as an annuity plus a face value, and explain trading above par."
+    seed: >-
+      Reproduce the 3% 10-year Treasury at a 2% rate ($1,089.83), then ask why it
+      sells above $1,000.
+    widget: bond-pricer
+
+  - id: s07-ytm
+    title: "Yield to maturity versus current yield"
+    type: interactive
+    slides: ["7.4"]
+    objective: "Solve for yield to maturity from a price, and compute the simpler current yield."
+    seed: >-
+      Flip the bond pricer around: give a price of $1,043.76 and let the learner hunt
+      for the rate (2.50%). Contrast with coupon ÷ price (2.87%).
+    widget: bond-pricer
+
+  - id: s07-convexity
+    title: "Convexity"
+    type: interactive
+    slides: ["7.5"]
+    objective: "Show that bond prices rise more when rates fall than they drop when rates rise."
+    seed: >-
+      Move the rate ±1% from 2.5% and compare −8.18% with +9.06%. Draw the
+      price–yield curve so the asymmetry is visible.
+    widget: bond-pricer
+
+  - id: s07-propositions
+    title: "Maturity, coupon and rate sensitivity"
+    type: interactive
+    slides: ["7.6", "7.7"]
+    objective: "State and demonstrate both bond pricing propositions: longer maturity and lower coupon mean more rate sensitivity."
+    seed: >-
+      Have the learner vary maturity (1, 5, 10, 30 years) and then coupon, under the
+      same ±1% shock, and predict before they look.
+    widget: bond-pricer
+
+  - id: s07-quiz-pricing
+    title: "Check: pricing and sensitivity"
+    type: quiz
+    slides: ["7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7"]
+    objective: "Confirm the learner can price a bond, interpret YTM and rank bonds by rate sensitivity."
+    seed: >-
+      Include one pricing calculation and one ranking item: which of three bonds
+      falls most if rates rise?
+    widget: quiz
+
+  - id: s07-default-spread
+    title: "Default risk and default spreads"
+    type: concept
+    slides: ["7.8", "7.9"]
+    objective: "Explain the default spread and read spreads by rating, including how they move over time."
+    seed: >-
+      The default-adjusted rate is the risk-free rate plus a spread. Walk the rating
+      ladder from AAA to D and compare 2015, 2016 and 2017.
+    widget: bond-pricer
+
+  - id: s07-bbb-bond
+    title: "Pricing a corporate bond, and watching it slip"
+    type: example
+    slides: ["7.10", "7.11"]
+    objective: "Price a bond with default risk and explain why a downgrade lowers its price with no change in market rates."
+    seed: >-
+      Reproduce the BBB bond ($899.87 at 4.25%), then downgrade it below investment
+      grade and reprice it.
+    widget: bond-pricer
+
+  - id: s07-floating
+    title: "Floating rate bonds"
+    type: concept
+    slides: ["7.12"]
+    objective: "Explain why a floating rate bond trades at or near par."
+    seed: >-
+      If the coupon resets to the market rate, there's nothing left to discount
+      differently. Contrast with the rate sensitivity of the fixed-rate bonds
+      earlier.
+
+  - id: s07-quiz-default
+    title: "Check: default risk"
+    type: quiz
+    slides: ["7.8", "7.9", "7.10", "7.11", "7.12"]
+    objective: "Confirm the learner can price a risky bond and reason about downgrades and floaters."
+    seed: >-
+      Include one risky-bond pricing item with a rating lookup, and one conceptual
+      item on floaters.
+    widget: quiz
+
+  - id: s07-recap
+    title: "Recap: pricing a promise"
+    type: recap
+    slides: ["7.3", "7.5", "7.10"]
+    objective: "Restate bond pricing, YTM, convexity, the two propositions and default spreads."
+    seed: >-
+      Recap and preview Lesson 8: what happens when the cash flow isn't promised
+      at all?

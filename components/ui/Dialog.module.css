@@ -1,0 +1,94 @@
+.dialog {
+  padding: 0;
+  color: var(--ink);
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  border-radius: 16px;
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur-slow) var(--ease),
+    overlay var(--dur) allow-discrete,
+    display var(--dur) allow-discrete;
+}
+.dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+  }
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.centered {
+  width: min(32rem, calc(100vw - 2rem));
+  margin: auto;
+}
+
+.drawer {
+  width: min(28rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border-radius: 0;
+  border-width: 0 0 0 1px;
+  transform: translateX(24px);
+}
+@starting-style {
+  .drawer[open] {
+    transform: translateX(24px);
+  }
+}
+
+.sheet {
+  width: 100vw;
+  max-width: 100vw;
+  max-height: 85dvh;
+  margin: auto 0 0 0;
+  border-radius: 16px 16px 0 0;
+  border-width: 1px 0 0 0;
+  transform: translateY(24px);
+}
+@starting-style {
+  .sheet[open] {
+    transform: translateY(24px);
+  }
+}
+
+/* Bottom sheet on small screens; at ≥1024px a drawer sliding over the left
+   (Tutor) pane, as wide as the inherited --tutor-share. */
+.pane {
+  width: 100vw;
+  max-width: 100vw;
+  max-height: 85dvh;
+  margin: auto 0 0 0;
+  border-radius: 16px 16px 0 0;
+  border-width: 1px 0 0 0;
+  transform: translateY(24px);
+}
+@starting-style {
+  .pane[open] {
+    transform: translateY(24px);
+  }
+}
+@media (min-width: 1024px) {
+  .pane {
+    width: var(--tutor-share, 28rem);
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 auto 0 0;
+    border-radius: 0;
+    border-width: 0 1px 0 0;
+    transform: translateX(-24px);
+  }
+  @starting-style {
+    .pane[open] {
+      transform: translateX(-24px);
+    }
+  }
+}
