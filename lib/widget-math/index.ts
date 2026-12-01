@@ -6,3 +6,4 @@ export * from "./payoff-diagram";
 export * from "./time-value";
 export * from "./cash-flow-timeline";
 export * from "./balance-sheet";
+export * from "./quiz";
