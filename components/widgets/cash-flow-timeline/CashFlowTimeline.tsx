@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { Button, MetricReadout, SegmentedControl, Slider } from "@/components/ui";
+import { Button, MetricReadout, Numerals, SegmentedControl, Slider } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { pct, usd } from "@/lib/format";
 import {
@@ -61,7 +61,7 @@ function PartEditor({
       <legend className="sr-only">{`Part ${n}`}</legend>
       <div className={styles.field}>
         <label htmlFor={`${id}-type`} className="text-xs text-muted">
-          {`Part ${n} type`}
+          <Numerals>{`Part ${n} type`}</Numerals>
         </label>
         <select
           id={`${id}-type`}
@@ -75,7 +75,7 @@ function PartEditor({
       </div>
       <div className={styles.field}>
         <label htmlFor={`${id}-amount`} className="text-xs text-muted">
-          {`Part ${n} amount`}
+          <Numerals>{`Part ${n} amount`}</Numerals>
         </label>
         <input
           id={`${id}-amount`}
@@ -91,7 +91,7 @@ function PartEditor({
       </div>
       <div className={styles.field}>
         <label htmlFor={`${id}-start`} className="text-xs text-muted">
-          {part.type === "simple" ? `Part ${n} year` : `Part ${n} first year`}
+          <Numerals>{part.type === "simple" ? `Part ${n} year` : `Part ${n} first year`}</Numerals>
         </label>
         <input
           id={`${id}-start`}
@@ -108,7 +108,7 @@ function PartEditor({
       {part.type === "annuity" ? (
         <div className={styles.field}>
           <label htmlFor={`${id}-n`} className="text-xs text-muted">
-            {`Part ${n} years`}
+            <Numerals>{`Part ${n} years`}</Numerals>
           </label>
           <input
             id={`${id}-n`}

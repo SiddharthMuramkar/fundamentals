@@ -66,7 +66,7 @@ export function SpecimenPanel() {
 
       <figure className="flex min-w-0 flex-col gap-3 rounded-xl border border-rule bg-paper p-4 sm:p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <figcaption className="text-sm text-ink-2">Price vs yield · 3% coupon, 10y</figcaption>
+          <figcaption className="text-sm text-ink-2">Price vs yield · <span className="num">3%</span> coupon, <span className="num">10y</span></figcaption>
           <p className="num text-lg text-ink" data-testid="specimen-price" aria-live="polite">
             {usd(price)}
           </p>

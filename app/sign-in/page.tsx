@@ -41,7 +41,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
             </span>
             <Link
               href="/"
-              className="ml-auto rounded-full px-2.5 py-2 text-sm whitespace-nowrap text-ink-2 transition-colors duration-150 hover:text-ink"
+              className="hit-44 ml-auto rounded-full px-2.5 py-2 text-sm whitespace-nowrap text-ink-2 transition-colors duration-150 hover:text-ink"
             >
               <span aria-hidden="true">← </span>Back to home
             </Link>

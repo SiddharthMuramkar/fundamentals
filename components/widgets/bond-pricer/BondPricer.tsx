@@ -123,7 +123,7 @@ export function BondPricer({ props, inputs, onInputsChange, onAction, actionsDis
             onClick={() => set({ shock: inputs.shock > 0 ? 0 : SHOCK_SIZE })}
             className="self-start"
           >
-            ±1% Rate Shock
+            <span className="num">±1%</span> Rate Shock
           </Chip>
         </div>
 

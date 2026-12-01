@@ -72,6 +72,15 @@ describe("max gain / max loss (loss as a positive amount)", () => {
   it("put seller: gain = premium, loss capped at K − premium", () => {
     expect(optionMaxGainLoss({ type: "put", position: "seller", strike: K, premium })).toEqual({ maxGain: 10, maxLoss: 90 });
   });
+
+  it("put buyer whose premium exceeds the strike can never gain: max gain 0, never negative", () => {
+    // K 5, premium 10: even at S_T = 0 the payoff (5) doesn't cover the premium.
+    expect(optionMaxGainLoss({ type: "put", position: "buyer", strike: 5, premium: 10 })).toEqual({ maxGain: 0, maxLoss: 10 });
+  });
+
+  it("put seller whose premium exceeds the strike can never lose: max loss 0, never negative", () => {
+    expect(optionMaxGainLoss({ type: "put", position: "seller", strike: 5, premium: 10 })).toEqual({ maxGain: 10, maxLoss: 0 });
+  });
 });
 
 describe("payoff curve sampler", () => {

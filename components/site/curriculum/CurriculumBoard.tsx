@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { ButtonLink, Chip, Dialog, Pill, TwoToneHeading } from "@/components/ui";
+import { ButtonLink, Chip, Dialog, Numerals, Pill, TwoToneHeading } from "@/components/ui";
 import type { Lesson } from "@/lib/lessons/catalog";
 import { STEP_TONE } from "@/lib/lessons/step-tone";
 import { CATEGORIES, type Category } from "@/lib/lessons/meta";
@@ -32,7 +32,7 @@ export function CurriculumBoard({ lessons }: { lessons: Lesson[] }) {
         <div role="group" aria-label="Filter Lessons by category" className="flex flex-wrap gap-2">
           {filters.map((f) => (
             <Chip key={f.value} pressed={filter === f.value} onClick={() => setFilter(f.value)}>
-              {f.label}
+              <Numerals>{f.label}</Numerals>
             </Chip>
           ))}
         </div>

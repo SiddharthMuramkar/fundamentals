@@ -22,7 +22,7 @@ export function useSlide(ref: string): Slide | undefined {
 }
 
 const pillClasses =
-  "num inline-flex min-h-7 items-center rounded-full border border-[color-mix(in_oklab,var(--blue)_45%,transparent)] px-2 align-baseline text-xs leading-5 text-blue " +
+  "num hit-44 inline-flex min-h-7 items-center rounded-full border border-[color-mix(in_oklab,var(--blue)_45%,transparent)] px-2 align-baseline text-xs leading-5 text-blue " +
   "transition-colors duration-150 ease-out-expo hover:bg-[color-mix(in_oklab,var(--blue)_14%,transparent)]";
 
 type Props = {

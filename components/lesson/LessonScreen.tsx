@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { SnapshotReadout } from "@/components/tutor/SnapshotReadout";
 import { TranscriptItem, type TranscriptEntry } from "@/components/tutor/Transcript";
 import { useWidgetSnapshot } from "@/components/tutor/useWidgetSnapshot";
-import { Button, Chip, Dialog, SlideExcerpt } from "@/components/ui";
+import { Button, Chip, Dialog, Numerals, SlideExcerpt } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import type { Lesson } from "@/lib/lessons/catalog";
 import { SPLIT_DEFAULT, SPLIT_MAX, SPLIT_MIN, splitAfterKey, splitFromPointer } from "@/lib/lesson-screen/split";
@@ -181,7 +181,7 @@ export function LessonScreen({ lesson, renderWidget = renderRegistryWidget }: { 
   return (
     <div data-lesson-screen className="flex h-dvh flex-col overflow-hidden bg-paper">
       <header className="flex min-w-0 items-center gap-3 border-b border-rule px-4 py-2 lg:px-6">
-        <Link href="/" aria-label="Foundations of Finance, home" className="shrink-0 text-ink">
+        <Link href="/" aria-label="Foundations of Finance, home" className="hit-44 shrink-0 text-ink">
           <BrandMark />
         </Link>
         <h1 className="display min-w-0 flex-1 truncate text-base font-semibold tracking-[-0.01em]">
@@ -264,7 +264,7 @@ export function LessonScreen({ lesson, renderWidget = renderRegistryWidget }: { 
                     onClick={() => void startTurn({ kind: "detour", id: d.id }, d.text)}
                     className="disabled:opacity-45"
                   >
-                    {d.text}
+                    <Numerals>{d.text}</Numerals>
                   </Chip>
                 ))}
                 <Button size="sm" disabled={streaming} onClick={() => onWidgetAction({ type: "continue" })} className="ml-auto">
@@ -290,7 +290,7 @@ export function LessonScreen({ lesson, renderWidget = renderRegistryWidget }: { 
           onPointerDown={onHandlePointerDown}
           onPointerMove={onHandlePointerMove}
           onDoubleClick={() => setSplit(SPLIT_DEFAULT)}
-          className="group hidden w-3 cursor-col-resize touch-none items-stretch justify-center outline-none lg:flex"
+          className="hit-44 group hidden w-3 cursor-col-resize touch-none items-stretch justify-center outline-none lg:flex"
         >
           <span className="w-px bg-rule transition-colors duration-150 group-hover:bg-blue group-focus-visible:w-0.5 group-focus-visible:bg-blue" />
         </div>

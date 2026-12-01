@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Button, SegmentedControl } from "@/components/ui";
+import { Button, Numerals, SegmentedControl } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import type { AuthMode, AuthOutcome, OAuthProvider } from "@/lib/auth/client";
 import { REQUEST_ACCESS_HREF } from "@/lib/auth/config";
@@ -142,7 +142,7 @@ export function SignInForm({ initialMode, redirectTo, ticket = null, notice = nu
 
       <div className="flex flex-col gap-2">
         <h1 className="display text-[clamp(1.75rem,1.4rem+1.6vw,2.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-ink">
-          {copy.heading}
+          <Numerals>{copy.heading}</Numerals>
         </h1>
         <p className="text-ink-2">{invited ? "You've been invited. Choose a password to finish." : copy.lede}</p>
       </div>
@@ -257,7 +257,7 @@ export function SignInForm({ initialMode, redirectTo, ticket = null, notice = nu
                 </p>
               ) : mode === "create" ? (
                 <p id={ids.pwHint} className="text-sm text-muted">
-                  At least 8 characters.
+                  At least <span className="num">8</span> characters.
                 </p>
               ) : null}
             </Field>

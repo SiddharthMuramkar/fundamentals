@@ -56,7 +56,7 @@ export function SegmentedControl<T extends string>({ label, options, value, onCh
             tabIndex={checked ? 0 : -1}
             onClick={() => onChange(o.value)}
             className={cn(
-              "rounded-full font-medium transition-colors duration-150 ease-out-expo",
+              "hit-44 rounded-full font-medium transition-colors duration-150 ease-out-expo",
               size === "sm" ? "h-8 min-w-11 px-3 text-xs" : "h-10 min-w-11 px-4 text-sm",
               checked ? "bg-blue text-on-blue" : "text-ink-2 hover:text-ink",
             )}
