@@ -46,6 +46,14 @@ _Avoid_: Widget state (ambiguous), context
 A deliberate learner gesture on a Widget (submit a quiz, Explain this, choose an option, Continue) that starts a tutor turn on its own; there are four of these, and adding one is a spec change.
 _Avoid_: Event, click, interaction
 
+**Preset**:
+A named, fixed set of Widget inputs that reproduces a worked example from a Slide (e.g. the BBB bond of Slide 7.10), along with the outputs the Slide states.
+_Avoid_: Example, template, default
+
+**Dataset**:
+A named table of figures taken from a Slide (or transcribed from a Slide's chart), which chart Widgets display; the tutor refers to it by name and never supplies the figures itself.
+_Avoid_: Data, series, feed
+
 **Citation**:
 A reference from tutor output to a specific Slide, shown so the learner can open the underlying source.
 _Avoid_: Source, footnote
