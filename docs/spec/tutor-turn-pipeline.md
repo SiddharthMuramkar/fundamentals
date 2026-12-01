@@ -33,6 +33,10 @@ Each turn records `promptVersion` (a git SHA). Changing a prompt means opening a
 
 - The current Step's Slides are always in the context, taken deterministically from the Lesson Plan.
 - `search_slides {query}` (pgvector + Voyage hybrid) covers Detours and cross-references. The model calls it when it decides to.
+- Defaults, as code constants (no env vars), to be tuned later from Tutor evals:
+  - `top_k = 8` chunks returned.
+  - Hybrid fusion is Reciprocal Rank Fusion of the vector and full-text rankings, with `k = 60`.
+  - Chunks from the current Session get their RRF score multiplied by 1.5 after fusion.
 
 ## Tools
 
