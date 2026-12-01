@@ -14,6 +14,7 @@ import {
   defaultSpread,
   SPREAD_YEARS,
   type BondPricerInputs,
+  type BondPricerPresetId,
   type BondPricerRating,
   type SpreadYear,
 } from "@/lib/widget-math";
@@ -23,7 +24,11 @@ import { PriceYieldCurve } from "./PriceYieldCurve";
 import styles from "./BondPricer.module.css";
 
 /** Tutor-owned props (catalog subset). `credit: "off"` hides the rating selector. */
-export type BondPricerProps = { credit?: "on" | "off" };
+export type BondPricerProps = {
+  credit?: "on" | "off";
+  /** Preset `Load Damodaran's Example` applies (default DAMODARAN_BOND_PRESET). */
+  damodaranPreset?: BondPricerPresetId;
+};
 
 const SHOCK_SIZE = 0.01;
 
@@ -31,7 +36,7 @@ const SHOCK_SIZE = 0.01;
 const toPct = (rate: number) => Math.round(rate * 10000) / 100;
 const fromPct = (v: number) => Math.round(v * 100) / 10000;
 
-export function BondPricer({ props, inputs, onInputsChange }: WidgetComponentProps<BondPricerProps, BondPricerInputs>) {
+export function BondPricer({ props, inputs, onInputsChange, onAction, actionsDisabled }: WidgetComponentProps<BondPricerProps, BondPricerInputs>) {
   const out = bondPricer(inputs);
   const set = (patch: Partial<BondPricerInputs>) => onInputsChange({ ...inputs, ...patch });
   const ratingId = useId();
@@ -123,7 +128,7 @@ export function BondPricer({ props, inputs, onInputsChange }: WidgetComponentPro
         </div>
 
         <div className="flex min-w-0 flex-col gap-4">
-          <div className={styles.readouts}>
+          <div className={styles.stats}>
             <div data-testid="readout-price" data-explain-target="stat:price">
               <MetricReadout
                 label="Price"
@@ -170,7 +175,7 @@ export function BondPricer({ props, inputs, onInputsChange }: WidgetComponentPro
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
-        <Button size="sm" variant="ghost" onClick={() => onInputsChange({ ...BOND_PRICER_PRESETS[DAMODARAN_BOND_PRESET].inputs })}>
+        <Button size="sm" variant="ghost" onClick={() => onInputsChange({ ...BOND_PRICER_PRESETS[props.damodaranPreset ?? DAMODARAN_BOND_PRESET].inputs })}>
           {"Load Damodaran's Example"}
         </Button>
         <Button size="sm" variant="ghost" onClick={() => onInputsChange({ ...BOND_PRICER_DEFAULTS })}>
@@ -178,6 +183,22 @@ export function BondPricer({ props, inputs, onInputsChange }: WidgetComponentPro
         </Button>
         <span className="num ml-auto text-xs text-muted">Slides 7.3–7.11</span>
       </div>
+
+      {onAction ? (
+        <div role="group" aria-label="Widget Actions" className="mt-3 flex flex-wrap items-center gap-2">
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={actionsDisabled}
+            onClick={() => onAction({ type: "explain", targetId: "curve:price-yield" })}
+          >
+            Explain this
+          </Button>
+          <Button size="sm" disabled={actionsDisabled} onClick={() => onAction({ type: "continue" })}>
+            Continue →
+          </Button>
+        </div>
+      ) : null}
 
       <div aria-live="polite" className="sr-only">
         {announcement}

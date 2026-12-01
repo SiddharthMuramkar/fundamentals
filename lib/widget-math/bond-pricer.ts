@@ -80,6 +80,16 @@ export const bondPricerSchema = {
   shock: { type: "number", min: 0, max: 0.03, step: 0.0025, unit: "rate" },
 } as const satisfies { [K in keyof BondPricerInputs]: NumberField | EnumField };
 
+/** Short input names for the Widget Snapshot readout ("yield: 2.00% → 3.00%"). */
+export const BOND_PRICER_INPUT_LABELS: Record<keyof BondPricerInputs, string> = {
+  coupon: "coupon",
+  maturity: "maturity",
+  rf: "yield",
+  rating: "rating",
+  spreadYear: "spread year",
+  shock: "rate shock",
+};
+
 export function bondPricer(inputs: BondPricerInputs): BondPricerOutputs {
   const { coupon, maturity, rf, rating, spreadYear, shock } = inputs;
   const terms = { coupon, face: BOND_FACE, maturity };
@@ -146,3 +156,14 @@ export const BOND_PRICER_TARGETS = [
   "curve:price-yield",
   ...BOND_PRICER_RATINGS.map((r) => `rating:${r}` as const),
 ] as const;
+
+/** Human labels for explainable targets (learner chips; the server will resolve the same ids). */
+export const BOND_PRICER_TARGET_LABELS: Record<(typeof BOND_PRICER_TARGETS)[number], string> = {
+  "stat:price": "price",
+  "stat:ytm": "yield to maturity",
+  "stat:current-yield": "current yield",
+  "stat:shock-up": "rates +1%",
+  "stat:shock-down": "rates −1%",
+  "curve:price-yield": "price vs yield",
+  ...(Object.fromEntries(BOND_PRICER_RATINGS.map((r) => [`rating:${r}`, `${r} rating`])) as Record<`rating:${(typeof BOND_PRICER_RATINGS)[number]}`, string>),
+};

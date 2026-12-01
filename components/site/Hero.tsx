@@ -1,7 +1,25 @@
 import { ButtonLink } from "@/components/ui";
+import { getLesson } from "@/lib/lessons/catalog";
+import { collapseStepTypes } from "@/lib/lessons/steps";
+import { pickSlides } from "@/lib/slides/load";
+import { HeroWindow } from "./hero/HeroWindow";
 
-/** Editorial hero copy. The framed product window lands below it in a later ticket. */
+/** Editorial hero copy above the live Lesson 7 product window. */
 export function Hero() {
+  const lesson = getLesson(7)!;
+  return (
+    <>
+      <HeroCopy />
+      <HeroWindow
+        title={`Lesson ${lesson.lesson} · ${lesson.title}`}
+        stepGroups={collapseStepTypes(lesson.steps)}
+        slides={pickSlides({ session: 7 })}
+      />
+    </>
+  );
+}
+
+function HeroCopy() {
   return (
     <section aria-labelledby="hero-heading" className="container-page pt-[clamp(3rem,8vw,7rem)] pb-[clamp(2.5rem,6vw,5rem)]">
       <p className="num text-xs tracking-[0.14em] text-muted uppercase">

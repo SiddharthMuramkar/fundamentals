@@ -8,3 +8,4 @@ export { Dialog } from "./Dialog";
 export { TwoToneHeading } from "./TwoToneHeading";
 export { MetricReadout } from "./MetricReadout";
 export { Frame } from "./Frame";
+export { CitationPill, SlideCard, SlideExcerpt, SlideIndexProvider, useSlide } from "./CitationPill";

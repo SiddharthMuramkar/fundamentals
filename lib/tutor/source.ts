@@ -52,3 +52,24 @@ export type TutorSendOptions = {
 export interface TutorSource {
   send(request: TutorRequest, options?: TutorSendOptions): Promise<TutorTurn>;
 }
+
+/**
+ * Flat trigger key (spec #8): `enter`, `explain:<targetId>`, `continue`,
+ * `detour:<id>`, `submit_quiz`, plus `choose:<optionId>` and `message`.
+ * The scripted tutor keys its script on these.
+ */
+export function triggerKey(trigger: TutorTrigger): string {
+  switch (trigger.kind) {
+    case "enter":
+    case "message":
+      return trigger.kind;
+    case "detour":
+      return `detour:${trigger.id}`;
+    case "widget_action": {
+      const a = trigger.action;
+      if (a.type === "explain") return `explain:${a.targetId}`;
+      if (a.type === "choose") return `choose:${a.optionId}`;
+      return a.type;
+    }
+  }
+}

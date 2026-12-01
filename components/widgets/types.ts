@@ -21,6 +21,11 @@ export type WidgetComponentProps<P, I> = {
   inputs: I;
   onInputsChange: (next: I) => void;
   onAction?: (action: WidgetAction) => void;
+  /**
+   * True while a tutor Turn streams (#3): Widget Action buttons disable,
+   * inputs stay live. Widgets render action buttons only when `onAction` is set.
+   */
+  actionsDisabled?: boolean;
 };
 
 export type WidgetDefinition<P = unknown, I = unknown> = {
