@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3107;
+// Override with E2E_PORT when several worktrees run e2e at once.
+const PORT = Number(process.env.E2E_PORT ?? 3107);
 
 export default defineConfig({
   testDir: "./e2e",
