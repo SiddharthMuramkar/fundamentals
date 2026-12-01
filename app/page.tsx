@@ -1,10 +1,11 @@
 import { Hero } from "@/components/site/Hero";
 import { Nav } from "@/components/site/Nav";
 import { WidgetPlayground } from "@/components/playground/WidgetPlayground";
+import { CurriculumSection } from "@/components/site/curriculum/CurriculumSection";
 
 /*
  * Section anchors are placeholders until their tickets land:
- * #how-it-works, #curriculum (Curriculum Board).
+ * #how-it-works.
  */
 export default function Home() {
   return (
@@ -16,7 +17,7 @@ export default function Home() {
         <section id="widgets" aria-labelledby="widgets-heading" className="scroll-mt-16 border-t border-rule">
           <WidgetPlayground />
         </section>
-        <section id="curriculum" aria-label="Curriculum Board" className="scroll-mt-16" />
+        <CurriculumSection />
       </main>
     </>
   );
