@@ -149,7 +149,7 @@ const ENTER: Record<string, ScriptEntry> = {
       text:
         `Here's the idea behind convexity [Slide 7.5]. Take the ${f.coupon}, ${f.maturity} Treasury from [Slide 7.3]: at a ${f.yield} yield it's worth ${f.price}. ` +
         `If rates rise 1%, the price falls ${f.up.replace("−", "")}. If they fall 1%, it climbs ${f.down.replace("+", "")}. ` +
-        `Same-sized move, bigger gain than loss. That lopsided response is convexity. Turn on the ±1% Rate Shock and drag the yield to watch it.`,
+        `Same-sized move, bigger gain than loss. That lopsided response is convexity. With the ±1% Rate Shock on, drag the yield to watch it.`,
     };
   },
   "s07-propositions": ({ request }) => {
