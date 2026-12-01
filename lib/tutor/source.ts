@@ -1,4 +1,7 @@
+import type { WidgetAction } from "@/components/widgets/types";
 import type { StageOp, WidgetInputs } from "@/lib/stage/stage";
+
+export type { WidgetAction };
 
 /*
  * TutorSource: the single seam between the Lesson screen and whatever produces
@@ -6,19 +9,13 @@ import type { StageOp, WidgetInputs } from "@/lib/stage/stage";
  * pipeline (#5) swaps in a real implementation later. Client-safe types only.
  */
 
-/** The four Widget Actions (#3). Adding one is a spec change. */
-export type WidgetAction =
-  | { action: "submit_quiz"; answers: Record<string, string | number> }
-  | { action: "explain"; targetId: string }
-  | { action: "choose"; optionId: string }
-  | { action: "continue" };
-
 /** What starts a Turn. */
 export type TutorTrigger =
   | { kind: "enter" }
   | { kind: "detour"; id: string }
   | { kind: "message"; text: string }
-  | ({ kind: "widget_action" } & WidgetAction);
+  /** One of the four Widget Actions (#3), defined with the Widget contract. */
+  | { kind: "widget_action"; action: WidgetAction };
 
 /** Learner inputs + changes since the tutor's last Turn. Never computed results. */
 export type WidgetSnapshot = {
