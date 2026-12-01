@@ -17,7 +17,7 @@ steps:
     objective: "..."     # one line: what the learner can do afterwards
     seed: >-             # 1–3 sentences steering the tutor's angle/analogy; not the content itself
       ...
-    widget: bond-pricer  # optional; provisional name, finalised by "Widget catalog across all 12 Lessons"
+    widget: bond-pricer  # optional; must name a Widget in docs/spec/widget-catalog.md (wayfinder branch)
 ```
 
 ## Rules (enforced at ingestion)

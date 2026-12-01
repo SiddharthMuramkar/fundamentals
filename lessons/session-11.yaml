@@ -39,7 +39,7 @@ steps:
       Let the learner set expected inflation and real growth to produce a nominal
       rate (including a negative one), then compare with the decade table of the
       T-Bond against inflation plus real GDP growth.
-    widget: fisher-calc
+    widget: real-nominal
 
   - id: s11-quiz-basics
     title: "Check: what makes up a rate"

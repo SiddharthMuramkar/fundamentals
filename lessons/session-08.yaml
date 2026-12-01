@@ -58,7 +58,7 @@ steps:
     seed: >-
       Reproduce $68.00 from dividends and $72.25 from FCFE, then discuss what the
       gap says about whether Con Ed pays out what it can afford. Answer the hook.
-    widget: ddm-calc
+    widget: dcf-builder
 
   - id: s08-firm-cash-and-wacc
     title: "Cash flow to the firm and the cost of capital"

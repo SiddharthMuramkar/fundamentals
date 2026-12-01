@@ -28,7 +28,7 @@ steps:
       Show why adding $100 today and $100 in year 4 is meaningless until both sit at
       the same date. Use the timeline as the core visual for the rest of the
       Lesson.
-    widget: timeline-pv
+    widget: cash-flow-timeline
 
   - id: s06-simple-cash-flows
     title: "Five cash flow types, starting with the simple one"
@@ -38,7 +38,7 @@ steps:
     seed: >-
       List the five types as the toolkit, then work one simple cash flow both ways
       (discount it back, compound it forward) on the timeline.
-    widget: timeline-pv
+    widget: cash-flow-timeline
 
   - id: s06-compounding
     title: "The power and frequency of compounding"
@@ -69,7 +69,7 @@ steps:
     seed: >-
       Build the PV of $1,000 a year for 5 years at 10% payment by payment, then show
       that the shortcut gives the same $3,791.
-    widget: annuity-calc
+    widget: cash-flow-timeline
 
   - id: s06-growing-annuity
     title: "Growing annuities"
@@ -79,7 +79,7 @@ steps:
     seed: >-
       Let the learner move the growth rate toward the discount rate and watch the
       formula approach the case where PV is just the nominal sum.
-    widget: annuity-calc
+    widget: cash-flow-timeline
 
   - id: s06-perpetuities
     title: "Perpetuities and growing perpetuities"
@@ -89,7 +89,7 @@ steps:
     seed: >-
       Present 'forever' as a simplification, not a literal claim. Show A/r and
       CF1/(r−g), and why the value explodes as g nears r.
-    widget: annuity-calc
+    widget: cash-flow-timeline
 
   - id: s06-combining
     title: "Real assets are combinations"
@@ -99,7 +99,7 @@ steps:
     seed: >-
       A bond is an annuity plus a simple cash flow; a stock is a growing annuity
       plus a growing perpetuity. This sets up Lessons 7 and 8 directly.
-    widget: annuity-calc
+    widget: cash-flow-timeline
 
   - id: s06-quiz-annuities
     title: "Check: annuities and perpetuities"
