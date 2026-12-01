@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Chip, Frame, Pill, SlideIndexProvider } from "@/components/ui";
 import { SnapshotReadout } from "@/components/tutor/SnapshotReadout";
-import { TranscriptItem, type TranscriptEntry as Item } from "@/components/tutor/Transcript";
+import { TranscriptItem } from "@/components/tutor/Transcript";
+import { useTutorTurn } from "@/components/tutor/useTutorTurn";
 import { useWidgetSnapshot } from "@/components/tutor/useWidgetSnapshot";
 import { BondPricer } from "@/components/widgets/bond-pricer/BondPricer";
 import type { WidgetAction } from "@/components/widgets/types";
@@ -45,43 +46,21 @@ type Props = {
 
 export function HeroWindow({ title, stepGroups, slides }: Props) {
   const [inputs, setInputs] = useState<BondPricerInputs>(BOND_PRICER_DEFAULTS);
-  const [items, setItems] = useState<Item[]>(() => [
-    { kind: "tutor", text: resolveScriptedTurn(LESSON_07_SCRIPT, request({ kind: "enter" }, null)).text },
-  ]);
-  const [streaming, setStreaming] = useState(false);
-  const [announcement, setAnnouncement] = useState("");
   const snapshot = useWidgetSnapshot("bond-pricer", inputs);
+  const { items, streaming, announcement, startTurn } = useTutorTurn({
+    source: tutor,
+    buildRequest: (trigger) => request(trigger, snapshot.beginTurn()),
+    initialItems: () => [{ kind: "tutor", text: resolveScriptedTurn(LESSON_07_SCRIPT, request({ kind: "enter" }, null)).text }],
+  });
   const transcriptRef = useRef<HTMLDivElement>(null);
-  const abortRef = useRef<AbortController | null>(null);
-
-  useEffect(() => () => abortRef.current?.abort(), []);
 
   useEffect(() => {
     const el = transcriptRef.current;
     if (el && items.length > 1) el.scrollTop = el.scrollHeight;
   }, [items]);
 
-  async function startTurn(trigger: TutorTrigger, learnerText: string, detour = false) {
-    if (streaming) return; // one Turn at a time; nothing queued (#3)
-    setStreaming(true);
-    const snap = snapshot.beginTurn();
-    setItems((xs) => [...xs, { kind: "learner", text: learnerText, detour }, { kind: "tutor", text: "", detour }]);
-    const setLast = (text: string) =>
-      setItems((xs) => [...xs.slice(0, -1), { ...(xs.at(-1) as Item), text }]);
-    const ctl = new AbortController();
-    abortRef.current = ctl;
-    try {
-      const turn = await tutor.send(request(trigger, snap), { signal: ctl.signal, onText: setLast });
-      setLast(turn.text);
-      setAnnouncement(turn.text.replace(/\[Slide (\d+\.\d+)\]/g, "Slide $1"));
-    } catch {
-      return; // unmounted mid-stream
-    }
-    setStreaming(false);
-  }
-
   const onAction = (action: WidgetAction) =>
-    startTurn({ kind: "widget_action", action }, actionChipText(action, BOND_PRICER_TARGET_LABELS));
+    void startTurn({ kind: "widget_action", action }, actionChipText(action, BOND_PRICER_TARGET_LABELS));
   const currentGroup = stepGroups.findIndex((g) => g.stepIds.includes(HERO_STEP));
 
   return (
@@ -123,7 +102,7 @@ export function HeroWindow({ title, stepGroups, slides }: Props) {
                 <Chip
                   tone="amber"
                   disabled={streaming}
-                  onClick={() => startTurn({ kind: "detour", id: DETOUR_ID }, LESSON_07_DETOURS[DETOUR_ID], true)}
+                  onClick={() => void startTurn({ kind: "detour", id: DETOUR_ID }, LESSON_07_DETOURS[DETOUR_ID])}
                   className="disabled:opacity-45"
                 >
                   {LESSON_07_DETOURS[DETOUR_ID]}

@@ -6,7 +6,8 @@ import { GuestBanner, ViewerName } from "@/components/auth/ViewerStatus";
 import { BrandMark } from "@/components/site/BrandMark";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { SnapshotReadout } from "@/components/tutor/SnapshotReadout";
-import { TranscriptItem, type TranscriptEntry } from "@/components/tutor/Transcript";
+import { TranscriptItem } from "@/components/tutor/Transcript";
+import { useTutorTurn } from "@/components/tutor/useTutorTurn";
 import { useWidgetSnapshot } from "@/components/tutor/useWidgetSnapshot";
 import { Button, Chip, Dialog, Numerals, SlideExcerpt } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -16,7 +17,7 @@ import type { Slide } from "@/lib/slides/parse";
 import { applyStageOps, EMPTY_STAGE, learnerEditedInputs, type StageState, type WidgetInputs } from "@/lib/stage/stage";
 import { actionChipText } from "@/lib/tutor/chips";
 import { suggestedDetours, tutorSourceFor } from "@/lib/tutor/lesson-tutors";
-import type { TutorTrigger, TutorTurn, WidgetAction } from "@/lib/tutor/source";
+import type { TutorTurn, WidgetAction } from "@/lib/tutor/source";
 import { StagePane, type StageWidgetRenderer } from "./StagePane";
 import { StepRail } from "./StepRail";
 import { actionLabelsFor, renderRegistryWidget, snapshotFormatFor } from "./stageWidgets";
@@ -25,9 +26,6 @@ import { TutorPlaceholder } from "./TutorPlaceholder";
 type Pane = "tutor" | "stage";
 
 const NO_INPUTS: WidgetInputs = {};
-
-/** Screen-reader text for a finished Turn: Citation markers read as "Slide 7.5". */
-const spoken = (text: string) => text.replace(/\[Slide (\d+\.\d+)\]/g, "Slide $1");
 
 /**
  * Lesson screen: Tutor (left) beside the Stage (right), locked to 100dvh.
@@ -39,12 +37,6 @@ export function LessonScreen({ lesson, renderWidget = renderRegistryWidget }: { 
   const [stepIndex, setStepIndex] = useState(0);
   const [stage, setStageState] = useState<StageState>(EMPTY_STAGE);
   const stageRef = useRef(stage);
-  // With a tutor, the first render is already "streaming": the enter Turn starts on mount, so nothing is clickable before it.
-  const [streaming, setStreaming] = useState(() => tutorSourceFor(lesson.lesson) !== null);
-  const streamingRef = useRef(false);
-  const abortRef = useRef<AbortController | null>(null);
-  const [items, setItems] = useState<TranscriptEntry[]>([]);
-  const [announcement, setAnnouncement] = useState("");
   const [openSlide, setOpenSlide] = useState<Slide | null>(null);
   const tutorPaneRef = useRef<HTMLElement>(null);
   const [pane, setPane] = useState<Pane>("tutor");
@@ -75,42 +67,22 @@ export function LessonScreen({ lesson, renderWidget = renderRegistryWidget }: { 
     }
   }
 
-  /** Runs one Turn: one at a time, nothing queued (#3). Streams text into the transcript. */
-  async function startTurn(trigger: TutorTrigger, learnerText?: string) {
-    if (!source || streamingRef.current) return;
-    streamingRef.current = true;
-    setStreaming(true);
-    const detour = trigger.kind === "detour";
-    const snap = stageRef.current.live ? snapshot.beginTurn() : null;
-    const pending: TranscriptEntry[] = [
-      ...(learnerText ? [{ kind: "learner" as const, text: learnerText, detour }] : []),
-      { kind: "tutor", text: "", detour },
-    ];
-    setItems((xs) => (trigger.kind === "enter" ? pending : [...xs, ...pending]));
-    const setLast = (text: string) => setItems((xs) => [...xs.slice(0, -1), { ...(xs.at(-1) as TranscriptEntry), text }]);
-    const ctl = new AbortController();
-    abortRef.current = ctl;
-    try {
-      const turn = await source.send(
-        { lesson: lesson.lesson, stepId: step.id, trigger, snapshot: snap },
-        { signal: ctl.signal, onText: setLast },
-      );
-      setLast(turn.text);
-      applyTurn(turn);
-      setAnnouncement(spoken(turn.text));
-    } catch {
-      // Aborted (unmount): free the slot so a remount starts clean.
-      streamingRef.current = false;
-      return;
-    }
-    streamingRef.current = false;
-    setStreaming(false);
-  }
+  const { items, streaming, announcement, startTurn } = useTutorTurn({
+    source,
+    buildRequest: (trigger) => ({
+      lesson: lesson.lesson,
+      stepId: step.id,
+      trigger,
+      snapshot: stageRef.current.live ? snapshot.beginTurn() : null,
+    }),
+    onTurn: applyTurn,
+    // With a tutor, the first render is already "streaming": the enter Turn starts on mount.
+    initiallyStreaming: source !== null,
+  });
 
   // Opening the Lesson is a Turn trigger: the tutor speaks first.
   useEffect(() => {
     void startTurn({ kind: "enter" });
-    return () => abortRef.current?.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per mount
   }, []);
 
