@@ -1,0 +1,106 @@
+lesson: 2
+title: "The Structure of a Business"
+steps:
+  - id: s02-what-is-it-worth
+    title: "What is a business actually worth?"
+    type: hook
+    slides: ["2.1"]
+    objective: "Notice that an accounting balance sheet doesn't answer what a business is worth."
+    seed: >-
+      A company spent $1B building factories over 20 years, and it also has a
+      promising pipeline. Ask the learner what the company is worth and whether the
+      $1B is the answer.
+
+  - id: s02-financial-balance-sheet
+    title: "The financial balance sheet"
+    type: interactive
+    slides: ["2.1"]
+    objective: "Lay out a business as assets in place plus growth assets, funded by debt and equity."
+    seed: >-
+      Build the four-box financial balance sheet with the learner, contrasting it
+      with the accounting one: every box is about future cash flows, not historical
+      cost.
+    widget: balance-sheet
+
+  - id: s02-assets-in-place
+    title: "Assets in place"
+    type: concept
+    slides: ["2.2"]
+    objective: "Explain why assets in place can be worth more than, less than, or about what was invested."
+    seed: >-
+      Use one factory whose earning power improves, stagnates or deteriorates to
+      show the three cases. Value follows what it will earn, not what it cost.
+    widget: balance-sheet
+
+  - id: s02-growth-assets
+    title: "Growth assets and excess returns"
+    type: concept
+    slides: ["2.3"]
+    objective: "Explain why growth assets have value only if future investments earn excess returns, and can even be negative."
+    seed: >-
+      Contrast a firm with plenty of high-return opportunities, one with zero excess
+      returns, and one that keeps making bad investments. Growth by itself isn't
+      value.
+    widget: balance-sheet
+
+  - id: s02-quiz-assets
+    title: "Check: the asset side"
+    type: quiz
+    slides: ["2.1", "2.2", "2.3"]
+    objective: "Confirm the learner can classify assets and reason about when growth adds value."
+    seed: >-
+      Give one scenario where growth destroys value and ask why; add one item on
+      revaluing an asset in place.
+    widget: quiz
+
+  - id: s02-debt-and-equity
+    title: "Debt versus equity"
+    type: concept
+    slides: ["2.4", "2.5"]
+    objective: "List the three features that set debt apart and describe equity as a residual claim."
+    seed: >-
+      Debt is contractual, can cost you the business if unpaid, and is tax-favoured
+      in much of the world. Equity gets what's left, and in public firms dividends
+      are at managers' discretion. A landlord vs a business partner works as an
+      analogy.
+    widget: balance-sheet
+
+  - id: s02-life-cycle
+    title: "The corporate life cycle"
+    type: interactive
+    slides: ["2.6", "2.7"]
+    objective: "Place a company in a life-cycle stage and say how its asset mix changes."
+    seed: >-
+      Walk the six stages with real-sounding archetypes (a garage start-up, a
+      scaling platform, a utility, a declining retailer) and watch the asset mix
+      shift from all growth to all assets in place.
+    widget: life-cycle
+
+  - id: s02-financing-harvesting
+    title: "Financing and payouts across the life cycle"
+    type: example
+    slides: ["2.8", "2.9"]
+    objective: "Predict a company's typical funding source and dividend capacity from its life-cycle stage."
+    seed: >-
+      Follow one company from owner's equity and VC through IPO and bond issues to
+      buybacks, and show how its capacity to pay dividends grows with maturity.
+    widget: life-cycle
+
+  - id: s02-quiz-lifecycle
+    title: "Check: claims and the life cycle"
+    type: quiz
+    slides: ["2.4", "2.5", "2.6", "2.7", "2.8", "2.9"]
+    objective: "Confirm the learner can distinguish debt from equity and reason across life-cycle stages."
+    seed: >-
+      Describe a company without naming its stage; ask for the stage, its likely
+      financing and its dividend capacity.
+    widget: quiz
+
+  - id: s02-recap
+    title: "Recap: the shape of a business"
+    type: recap
+    slides: ["2.1", "2.6"]
+    objective: "Restate the financial balance sheet and how it evolves over the life cycle."
+    seed: >-
+      Recap the four boxes and the life-cycle drift; set up Lesson 3 on what the
+      claims on the right-hand side actually receive.

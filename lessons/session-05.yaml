@@ -1,0 +1,121 @@
+lesson: 5
+title: "The Measurement of Risk"
+steps:
+  - id: s05-why-not-one-stock
+    title: "Why not put everything in one stock?"
+    type: hook
+    slides: ["5.1"]
+    objective: "Question whether all of a stock's risk deserves to be rewarded."
+    seed: >-
+      Two investors: one holds a single biotech stock, the other holds 500 stocks
+      including that biotech. Should both demand the same premium for the biotech?
+
+  - id: s05-risk-premium
+    title: "Risk premiums and the mean-variance view"
+    type: concept
+    slides: ["5.1", "5.2"]
+    objective: "Explain why risk aversion implies a risk premium, and what variance measures and assumes."
+    seed: >-
+      A risk-neutral world earns the risk-free rate on everything; ours doesn't.
+      Introduce variance as the spread of actual returns around expected returns,
+      and flag the assumptions behind mean-variance (normal returns, a particular
+      kind of utility).
+
+  - id: s05-risk-types
+    title: "Firm-specific versus market risk"
+    type: concept
+    slides: ["5.3"]
+    objective: "Sort risks into firm-specific and market, and say who can reduce each."
+    seed: >-
+      Have the learner place risks (a failed project, a new competitor, an interest
+      rate spike, a currency crash) on the spectrum, and show what firms and
+      investors can each do about them.
+    widget: card-sorter
+
+  - id: s05-diversification
+    title: "The effects of diversification"
+    type: interactive
+    slides: ["5.4", "5.6"]
+    objective: "Show that adding assets removes firm-specific risk, with diminishing returns, faster when correlation is low."
+    seed: >-
+      Let the learner add stocks and change correlation, watching portfolio risk
+      flatten toward the market floor. Give both the economic argument and the
+      statistical one.
+    widget: diversification-sim
+
+  - id: s05-two-stock-proof
+    title: "A two-stock proof"
+    type: example
+    slides: ["5.5"]
+    objective: "Compute a two-asset portfolio's standard deviation and see that it falls below either stock's."
+    seed: >-
+      Reproduce the slide's 50/50 example (σ 10% and 15%, ρ 0.20, giving 9.81%), then
+      let the learner change the weights and ρ.
+    widget: two-asset-portfolio
+
+  - id: s05-quiz-diversification
+    title: "Check: diversification"
+    type: quiz
+    slides: ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6"]
+    objective: "Confirm the learner can classify risks and reason about correlation and portfolio size."
+    seed: >-
+      Include one two-asset calculation with different inputs and one conceptual
+      item on why the 50th stock adds little.
+    widget: quiz
+
+  - id: s05-marginal-investor
+    title: "Whose risk counts? The marginal investor"
+    type: concept
+    slides: ["5.7", "5.11"]
+    objective: "Define the marginal investor and explain why only non-diversifiable risk enters the cost of equity."
+    seed: >-
+      The investor who sets the price is the one who trades a lot and owns a lot,
+      not necessarily the founder. If that investor is diversified, firm-specific
+      risk isn't priced.
+
+  - id: s05-market-portfolio
+    title: "The market portfolio"
+    type: interactive
+    slides: ["5.8"]
+    objective: "Explain why every investor holds a mix of the risk-free asset and the market portfolio."
+    seed: >-
+      Use a slider from 100% T-bills to borrowing to buy more market (the risk hog)
+      and show risk and return moving along one line.
+    widget: capital-allocation
+
+  - id: s05-beta-capm
+    title: "Beta and the CAPM"
+    type: interactive
+    slides: ["5.9"]
+    objective: "Interpret beta as risk added to the market portfolio and compute an expected return with the CAPM."
+    seed: >-
+      Covariance with the market, standardised, gives beta. Let the learner set the
+      risk-free rate, the market premium and beta to see the expected return.
+    widget: beta-capm
+
+  - id: s05-alternatives
+    title: "Alternatives to the CAPM"
+    type: concept
+    slides: ["5.10"]
+    objective: "Describe modified, extended (APM, multifactor) and proxy models at a high level."
+    seed: >-
+      Keep it a field guide: what each family relaxes or adds, and the trade-off
+      between unnamed statistical factors and named macro ones.
+
+  - id: s05-quiz-capm
+    title: "Check: whose risk, and how much"
+    type: quiz
+    slides: ["5.7", "5.8", "5.9", "5.10", "5.11"]
+    objective: "Confirm the learner can apply the CAPM and explain the role of the marginal investor."
+    seed: >-
+      Use one CAPM calculation and one item on why a founder holding 40% may not be
+      the marginal investor.
+    widget: quiz
+
+  - id: s05-recap
+    title: "Recap: only market risk is rewarded"
+    type: recap
+    slides: ["5.4", "5.9", "5.11"]
+    objective: "Restate the chain from risk aversion to diversification, the marginal investor and beta."
+    seed: >-
+      Recap the chain and preview Lesson 6: the other half of valuation is time.

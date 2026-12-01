@@ -1,0 +1,120 @@
+lesson: 9
+title: "Option Pricing Basics"
+steps:
+  - id: s09-right-not-obligation
+    title: "A right, not an obligation"
+    type: hook
+    slides: ["9.1"]
+    objective: "Recognise an option in everyday life and why it has value even when unused."
+    seed: >-
+      You pay $20 to hold a concert ticket at today's price until next month. When
+      is that deposit worth it, and what's the most you can lose?
+
+  - id: s09-calls-and-puts
+    title: "What makes an option: calls and puts"
+    type: concept
+    slides: ["9.1", "9.2", "9.4"]
+    objective: "Define options, the conditions for something to be an option, calls versus puts, and American versus European."
+    seed: >-
+      Name the three ingredients (an underlying asset, a strike, expiration), then
+      calls as the right to buy and puts as the right to sell, and when that right
+      can be used.
+
+  - id: s09-payoffs
+    title: "Payoff diagrams"
+    type: interactive
+    slides: ["9.3", "9.5"]
+    objective: "Draw and read net payoff diagrams for a call and a put."
+    seed: >-
+      Let the learner drag the stock price at expiry and the strike, and see the
+      hockey stick with the premium as the floor of the loss.
+    widget: payoff-diagram
+
+  - id: s09-determinants
+    title: "What drives option value"
+    type: interactive
+    slides: ["9.6"]
+    objective: "Predict how the underlying value, variance, dividends, strike, life and interest rates move call and put values."
+    seed: >-
+      Have the learner predict the direction for each lever before moving it,
+      calls and puts side by side. Emphasise why variance helps both.
+    widget: option-levers
+
+  - id: s09-replication
+    title: "Replication and arbitrage"
+    type: concept
+    slides: ["9.7", "9.8"]
+    objective: "Explain how a mix of stock and borrowing can replicate an option, and why arbitrage then pins its price."
+    seed: >-
+      If two things always pay the same, they must cost the same. Call =
+      borrowing + Δ shares; put = shorting Δ + lending. Introduce delta.
+
+  - id: s09-binomial
+    title: "The binomial model, node by node"
+    type: example
+    slides: ["9.9"]
+    objective: "Value a call on a two-period binomial tree by replicating it at each node."
+    seed: >-
+      Walk the slide's tree backwards (K=$40, r=11%) from the end nodes to $33.96
+      and $4.99, then to $19.42 today. Let the learner click a node to see its
+      replicating portfolio.
+    widget: binomial-tree
+
+  - id: s09-quiz-options
+    title: "Check: options and replication"
+    type: quiz
+    slides: ["9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7", "9.8", "9.9"]
+    objective: "Confirm the learner can read payoffs, predict value drivers and replicate at one binomial node."
+    seed: >-
+      Include one payoff item, one direction-of-effect item and one single-node
+      replication with new numbers.
+    widget: quiz
+
+  - id: s09-limits-to-bs
+    title: "From trees to Black-Scholes"
+    type: concept
+    slides: ["9.10", "9.11"]
+    objective: "Explain the two limiting distributions and the inputs and assumptions of Black-Scholes."
+    seed: >-
+      Shrink the time step: small moves lead to the normal distribution and
+      Black-Scholes; jumps lead to Poisson. Then list S, K, t, r and σ² and the
+      European, dividend-protected assumption.
+
+  - id: s09-black-scholes
+    title: "The Black-Scholes model"
+    type: interactive
+    slides: ["9.12", "9.13", "9.14"]
+    objective: "Compute a call value with Black-Scholes, read N(d) off the normal curve, adjust for dividends, and get a put from parity."
+    seed: >-
+      Show the replicating portfolio hidden inside the formula (N(d1) shares,
+      borrowing K·e^(−rt)·N(d2)). Let the learner change the inputs and see d1, d2,
+      the shaded N(d) area and the call and put values.
+    widget: black-scholes
+
+  - id: s09-model-choice
+    title: "Binomial or Black-Scholes?"
+    type: concept
+    slides: ["9.15"]
+    objective: "Weigh the case for binomial (early exercise, jumps) against its practical difficulty."
+    seed: >-
+      Present the practitioner's argument and the counterpoint that a synthetic tree
+      built from variance gives roughly the Black-Scholes value anyway.
+
+  - id: s09-quiz-bs
+    title: "Check: Black-Scholes"
+    type: quiz
+    slides: ["9.10", "9.11", "9.12", "9.13", "9.14", "9.15"]
+    objective: "Confirm the learner can compute a Black-Scholes value and choose a model."
+    seed: >-
+      Use one Black-Scholes calculation with a provided N(d) table, and one
+      model-choice scenario with early exercise.
+    widget: quiz
+
+  - id: s09-recap
+    title: "Recap: pricing a right"
+    type: recap
+    slides: ["9.6", "9.8", "9.12"]
+    objective: "Restate the payoffs, value drivers, replication and the two models."
+    seed: >-
+      Recap and close the valuation arc (contractual, residual, contingent), then
+      preview Lesson 10 on inflation.
