@@ -1,0 +1,97 @@
+/* Widget root: sized by its container, never by the viewport. */
+.root {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+/* Unlayered, so it beats the control's rounded-full utility when it wraps. */
+.freq {
+  flex-wrap: wrap;
+  border-radius: 1.125rem;
+}
+
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background-color: var(--wash);
+  color: var(--ink);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.input:hover {
+  border-color: var(--ink-2);
+}
+
+.tableWrap {
+  max-height: 16rem;
+  overflow-y: auto;
+  border-top: 1px solid var(--rule);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  padding: 0.375rem 0.5rem;
+  text-align: right;
+  border-bottom: 1px solid var(--rule);
+}
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+}
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--frame);
+  font-weight: 500;
+}
+
+@container (max-width: 480px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .readouts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .table th,
+  .table td {
+    padding: 0.375rem 0.25rem;
+  }
+}
