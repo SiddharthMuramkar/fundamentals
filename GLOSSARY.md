@@ -85,3 +85,9 @@ _Avoid_: Quota, budget, allowance
 **Global Cap**:
 The most all Learners' Turns together may cost in one calendar month. Once it is reached, the tutor is paused for everyone except the Owner until the month resets.
 _Avoid_: Spend limit, budget
+
+## Quality
+
+**Eval Scenario**:
+One staged moment in a Lesson (a Step, what came before, and the learner's message or Widget Action) used to judge how well the tutor handles it.
+_Avoid_: Test case, fixture, prompt
