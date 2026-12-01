@@ -106,11 +106,24 @@ The tutor calls `grade_quiz`, writes the feedback, and calls `update_lesson_prog
 ## Persistence
 
 - **At turn start**: the learner message, with its text or action, snapshot, and `stepId`.
+- **As each stage op is applied**: the validated tool call and the A2UI it produced, whatever status the Turn ends with. An op that was never applied (e.g. after Stop) is not stored.
 - **At turn end**:
   - the tutor message parts, with their `stepId`
-  - the validated tool calls and the A2UI they produced
+  - the other validated tool calls
   - quiz keys, grading hints and `grade_quiz` records
   - usage (input, cached, output and reasoning tokens), cost and latency
   - model, effort and `promptVersion`
   - status: `ok`, `failed` or `stopped`
 - Reasoning summaries are not stored.
+
+## Stage restore
+
+Decided in **Stage restore on reload** (wayfinder ticket #22).
+
+- **Live Widget**: on page load the server folds the Lesson's applied stage ops in order, starting after the last `clear_stage`. It puts the inputs from the latest persisted Widget Snapshot on top and sends the page one `createSurface` plus its data model. No Turn is fired (resume fires nothing).
+- **Unsent inputs are lost**: changes the learner made after their last Turn were never persisted, so a reload drops them. The change log stays truthful.
+- **Past Widgets**: each stage op in the chat renders as a chip. Clicking a past chip shows that Widget on the Stage as the tutor left it at the end of that Turn, under a "Viewing earlier Widget — Back to live" banner. The learner can change its inputs locally, but Widget Actions (including quiz Submit) are disabled and nothing goes into Snapshots. Retakes happen only when the tutor shows a new quiz.
+- **Restored quiz**:
+  - graded: locked, showing the learner's submitted answers, a ✓/✗ for each question from `grade_quiz`, and the overall pass or fail. The key is never revealed.
+  - submitted but never graded (the Turn failed): answers are pre-filled and can be submitted again. It still counts as the first try.
+  - not submitted: comes back blank.
