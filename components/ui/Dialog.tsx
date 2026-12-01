@@ -6,6 +6,9 @@ import styles from "./Dialog.module.css";
 
 type Variant = "dialog" | "drawer" | "sheet";
 
+const FOCUSABLE =
+  'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
+
 type Props = {
   open: boolean;
   onClose: () => void;
@@ -57,6 +60,24 @@ export function Dialog({ open, onClose, title, children, variant = "dialog", cla
       className={cn(styles.dialog, styles[variant === "dialog" ? "centered" : variant],"bg-raised text-ink border border-line", className)}
       onClick={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.close();
+      }}
+      onKeyDown={(e) => {
+        // showModal() makes the page inert but Tab can still leave for the
+        // browser chrome; wrap focus at the ends so it never escapes.
+        if (e.key !== "Tab") return;
+        const focusables = Array.from(
+          e.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE),
+        ).filter((el) => !el.hasAttribute("disabled") && el.getClientRects().length > 0);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }}
     >
       <div className="flex max-h-[inherit] flex-col">
