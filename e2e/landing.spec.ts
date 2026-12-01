@@ -24,7 +24,7 @@ test.describe("landing: nav and hero", () => {
     const h1 = page.getByRole("heading", { level: 1 });
     await expect(h1).toHaveText(/Understand finance\.\s*Don.t memorize it\./);
     await expect(page.getByRole("link", { name: "Start learning free" })).toHaveAttribute("href", "/lesson/1");
-    await expect(page.getByRole("link", { name: "Explore the 12 Widgets" })).toHaveAttribute("href", "/#widgets");
+    await expect(page.getByRole("link", { name: "Explore the Widgets" })).toHaveAttribute("href", "/#widgets");
     await expect(page.getByText("No formulas up front · Every answer cited to the Slide")).toBeVisible();
   });
 

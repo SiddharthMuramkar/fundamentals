@@ -36,7 +36,7 @@ function HeroCopy() {
       <div className="mt-10 flex flex-wrap items-center gap-3">
         <ButtonLink href="/lesson/1">Start learning free</ButtonLink>
         <ButtonLink href="/#widgets" variant="ghost">
-          Explore the <span className="num">12</span> Widgets
+          Explore the Widgets
         </ButtonLink>
       </div>
       <p className="mt-6 text-sm text-muted">No formulas up front · Every answer cited to the Slide</p>
