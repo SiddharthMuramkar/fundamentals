@@ -16,6 +16,8 @@ import {
 import { CashFlowTimeline, type CashFlowTimelineProps } from "./cash-flow-timeline/CashFlowTimeline";
 import { BALANCE_SHEET_DEFAULTS, BALANCE_SHEET_PRESETS, BALANCE_SHEET_TARGETS, DAMODARAN_BALANCE_SHEET_PRESET } from "@/lib/widget-math";
 import { BalanceSheet, type BalanceSheetProps } from "./balance-sheet/BalanceSheet";
+import { DAMODARAN_QUIZ_PRESET, LESSON_07_PRICING_QUIZ, QUIZ_DEFAULTS, QUIZ_PRESETS, QUIZ_TARGETS, type QuizInputs } from "@/lib/widget-math";
+import { Quiz, type QuizProps } from "./quiz/Quiz";
 import type { WidgetDefinition } from "./types";
 import { DAMODARAN_PAYOFF_PRESET, PAYOFF_DIAGRAM_DEFAULTS, PAYOFF_DIAGRAM_PRESETS, PAYOFF_DIAGRAM_TARGETS } from "@/lib/widget-math";
 
@@ -60,8 +62,17 @@ export const WIDGETS = {
     damodaranInputs: BALANCE_SHEET_PRESETS[DAMODARAN_BALANCE_SHEET_PRESET].inputs,
     targets: BALANCE_SHEET_TARGETS,
   }),
+  quiz: defineWidget<QuizProps, QuizInputs>({
+    id: "quiz",
+    title: "Quiz",
+    component: Quiz,
+    defaultProps: LESSON_07_PRICING_QUIZ,
+    defaultInputs: QUIZ_DEFAULTS,
+    damodaranInputs: QUIZ_PRESETS[DAMODARAN_QUIZ_PRESET].inputs,
+    targets: QUIZ_TARGETS,
+  }),
 } as const;
 
 export type WidgetId = keyof typeof WIDGETS;
 
-export const PLAYGROUND_WIDGETS: readonly WidgetId[] = ["bond-pricer", "payoff-diagram", "cash-flow-timeline", "balance-sheet"];
+export const PLAYGROUND_WIDGETS: readonly WidgetId[] = ["bond-pricer", "payoff-diagram", "cash-flow-timeline", "balance-sheet", "quiz"];

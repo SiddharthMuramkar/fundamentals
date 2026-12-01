@@ -31,6 +31,30 @@ test.describe("Widget Playground", () => {
     await expect(tabs.nth(count - 1)).toHaveAttribute("aria-selected", "true");
   });
 
+  test("each of the 5 tabs renders an interactive Widget whose Damodaran example changes what it shows", async ({ page }) => {
+    await page.goto("/");
+    const section = playground(page);
+    const tabs = section.getByRole("tab");
+    await expect(tabs).toHaveCount(5);
+    for (let i = 0; i < 5; i++) {
+      await tabs.nth(i).click();
+      const widget = section.locator("[data-widget]");
+      await expect(widget).toHaveCount(1);
+      await expect(widget.locator("input:enabled, select:enabled").first()).toBeVisible();
+      const state = () =>
+        widget.evaluate(
+          (el) =>
+            (el as HTMLElement).innerText +
+            [...el.querySelectorAll("input, select")]
+              .map((i) => ((i as HTMLInputElement).type === "radio" ? String((i as HTMLInputElement).checked) : (i as HTMLInputElement).value))
+              .join("|"),
+        );
+      const before = await state();
+      await widget.getByRole("button", { name: "Load Damodaran's Example" }).click();
+      await expect.poll(state).not.toBe(before);
+    }
+  });
+
   test("bond-pricer defaults to the Slide 7.3 Treasury price", async ({ page }) => {
     await page.goto("/");
     const widget = playground(page).locator('[data-widget="bond-pricer"]');

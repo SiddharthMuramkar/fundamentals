@@ -1,0 +1,62 @@
+/* Widget root: sized by its container, never by the viewport. */
+.root {
+  container-type: inline-size;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* One option per row; 44px hit area. */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  cursor: pointer;
+  transition: border-color var(--dur-fast, 150ms) var(--ease, ease-out), background-color var(--dur-fast, 150ms) var(--ease, ease-out);
+}
+.option:hover {
+  border-color: var(--ink-2);
+}
+.option:has(:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.selected {
+  border-color: var(--blue);
+  background: color-mix(in oklab, var(--blue) 10%, transparent);
+}
+
+.answerRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 16rem;
+}
+
+.textInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--ink);
+}
+.textInput:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@container (max-width: 480px) {
+  .answerRow {
+    max-width: none;
+  }
+  .option {
+    padding-inline: 0.625rem;
+  }
+}
