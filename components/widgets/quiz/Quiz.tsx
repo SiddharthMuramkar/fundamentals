@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, CitationPill, MetricReadout } from "@/components/ui";
+import { Button, CitationPill, MetricReadout, Numerals } from "@/components/ui";
 import { actionChipText } from "@/lib/tutor/chips";
 import { cn } from "@/lib/cn";
 import { usd } from "@/lib/format";
@@ -129,7 +129,7 @@ export function Quiz({ props, inputs, onInputsChange, onAction, actionsDisabled 
             <li key={q.id} data-explain-target={`question:${q.id}`} className="flex min-w-0 flex-col gap-3">
               <p id={promptId} className="text-ink">
                 <span className="num mr-2 text-xs text-muted">Q{i + 1}</span>
-                {q.prompt}
+                <Numerals>{q.prompt}</Numerals>
               </p>
 
               {q.kind === "mc" ? (
@@ -173,7 +173,7 @@ export function Quiz({ props, inputs, onInputsChange, onAction, actionsDisabled 
                   className={cn("text-sm", result.status === "correct" ? "text-green" : result.status === "incorrect" ? "text-red" : "text-ink-2")}
                 >
                   <span aria-hidden="true">{result.status === "correct" ? "✓ " : result.status === "incorrect" ? "✗ " : "• "}</span>
-                  {feedbackText(q, result)}
+                  <Numerals>{feedbackText(q, result)}</Numerals>
                 </p>
               ) : null}
 

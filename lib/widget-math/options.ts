@@ -32,7 +32,8 @@ export function optionBreakEven({ type, strike, premium }: Contract & { premium:
  */
 export function optionMaxGainLoss(p: Position): { maxGain: number; maxLoss: number } {
   // A put's best case for the buyer is the stock going to zero.
-  const buyerGain = p.type === "call" ? Infinity : p.strike - p.premium;
+  // A premium above the strike means the buyer can't come out ahead: floor at 0.
+  const buyerGain = p.type === "call" ? Infinity : Math.max(0, p.strike - p.premium);
   const buyerLoss = p.premium;
   return p.position === "buyer" ? { maxGain: buyerGain, maxLoss: buyerLoss } : { maxGain: buyerLoss, maxLoss: buyerGain };
 }

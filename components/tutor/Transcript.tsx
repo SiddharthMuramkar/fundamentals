@@ -1,5 +1,6 @@
 "use client";
 
+import { Numerals } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import type { Slide } from "@/lib/slides/parse";
 import { TurnText } from "./TurnText";
@@ -22,7 +23,7 @@ export function TranscriptItem({ item, onOpenSlide }: { item: TranscriptEntry; o
               : "border-[color-mix(in_oklab,var(--blue)_45%,transparent)] text-ink",
           )}
         >
-          {item.text}
+          <Numerals>{item.text}</Numerals>
         </span>
       </p>
     );

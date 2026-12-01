@@ -10,6 +10,13 @@
  * Accent contract: blue = selection/curves/primary controls,
  * green = upside/positive cash flow, amber = risk premium/discount
  * rate/Detour, red = loss/spread widening/value destruction.
+ *
+ * AA audit (#21, tests/unit/contrast.test.ts): every text token clears
+ * 4.5:1 on paper, frame, wash and raised in both themes, plus on-blue on
+ * blue and the tinted chip/banner fills. Adjusted in that audit:
+ *   dark  --faint #5b6372 -> #818a9a  (was 2.70:1 on raised, now 4.6:1)
+ *   light --faint #8a93a3 -> #646c7b  (was 2.74:1 on frame, now 4.7:1)
+ * No accent needed a change (lowest: light green on frame 5.2:1).
  * ------------------------------------------------------------------ */
 :root,
 [data-theme="dark"] {
@@ -23,7 +30,7 @@
   --ink: #f2f3f5;
   --ink-2: #c9ced6;
   --muted: #8f98a8;
-  --faint: #5b6372;
+  --faint: #818a9a;
   --blue: #6b97ff;
   --green: #3ccb92;
   --amber: #f0b35a;
@@ -42,7 +49,7 @@
   --ink: #0b0d12;
   --ink-2: #2a2f3a;
   --muted: #555d6b;
-  --faint: #8a93a3;
+  --faint: #646c7b;
   --blue: #1f4fd6;
   --green: #0a7347;
   --amber: #8f5300;
@@ -132,6 +139,20 @@
   }
   .section-y {
     padding-block: var(--section-y);
+  }
+  /* Touch target: a 44×44 minimum hit area around a visually smaller control.
+     :where() keeps specificity at zero so `absolute`/`sticky` utilities still win. */
+  :where(.hit-44) {
+    position: relative;
+  }
+  .hit-44::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
   }
 }
 

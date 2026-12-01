@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { Numerals } from "./Numerals";
 import type { Tone } from "./Pill";
 
 const toneText: Record<Tone, string> = {
@@ -24,7 +25,9 @@ type Props = {
 export function MetricReadout({ label, value, detail, tone = "neutral", size = "md", className }: Props) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-0.5", className)}>
-      <span className="text-xs tracking-[0.08em] text-muted uppercase">{label}</span>
+      <span className="text-xs tracking-[0.08em] text-muted uppercase">
+        <Numerals>{label}</Numerals>
+      </span>
       <span
         className={cn(
           "num leading-tight",

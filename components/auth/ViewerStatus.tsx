@@ -23,7 +23,7 @@ export function NavAccount() {
   return (
     <Link
       href="/sign-in"
-      className="rounded-full px-2.5 py-2 text-sm whitespace-nowrap text-ink-2 transition-colors duration-150 hover:text-ink"
+      className="hit-44 rounded-full px-2.5 py-2 text-sm whitespace-nowrap text-ink-2 transition-colors duration-150 hover:text-ink"
     >
       Sign in
     </Link>
@@ -37,7 +37,7 @@ export function GuestBanner() {
   return (
     <div className="flex min-w-0 items-center justify-center gap-x-3 gap-y-1 border-b border-[color-mix(in_oklab,var(--amber)_35%,transparent)] bg-[color-mix(in_oklab,var(--amber)_10%,transparent)] px-4 py-1.5 text-xs text-ink-2 max-[480px]:flex-wrap">
       <p>Guest preview — sign in to save progress</p>
-      <Link href="/sign-in" className="font-medium whitespace-nowrap text-blue underline-offset-4 hover:underline">
+      <Link href="/sign-in" className="hit-44 font-medium whitespace-nowrap text-blue underline-offset-4 hover:underline">
         Sign in
       </Link>
     </div>

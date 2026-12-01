@@ -62,7 +62,7 @@ function MiniStepRail() {
               type="button"
               onClick={() => setCurrent(i)}
               className={cn(
-                "min-h-9 rounded-full border px-3 text-xs transition-colors duration-150 ease-out-expo hover:bg-wash",
+                "hit-44 min-h-9 rounded-full border px-3 text-xs transition-colors duration-150 ease-out-expo hover:bg-wash",
                 i === current
                   ? "border-blue bg-[color-mix(in_oklab,var(--blue)_14%,transparent)] text-ink"
                   : i < current
@@ -82,7 +82,9 @@ function MiniStepRail() {
       </ol>
       <p data-testid="mini-step-caption" aria-live="polite" className="text-sm text-ink-2">
         <Pill tone={STEP_TONE[MINI_STEPS[current].type]} className="mr-2">
-          Step {current + 1} of {MINI_STEPS.length}
+          <span className="num">
+            Step {current + 1} of {MINI_STEPS.length}
+          </span>
         </Pill>
         {MINI_STEPS[current].caption}
       </p>
@@ -111,7 +113,7 @@ function describeOp(op: StageOp): string {
 }
 
 const opButton =
-  "num min-h-9 rounded-md border border-line px-2.5 text-xs text-ink transition-colors duration-150 ease-out-expo " +
+  "num hit-44 min-h-9 rounded-md border border-line px-2.5 text-xs text-ink transition-colors duration-150 ease-out-expo " +
   "hover:bg-wash disabled:cursor-not-allowed disabled:text-faint disabled:hover:bg-transparent";
 
 function MiniStage() {
@@ -172,7 +174,7 @@ function MiniDetour() {
   return (
     <div role="group" aria-label="Detour demo" className="flex flex-col gap-3">
       <Pill tone={STEP_TONE.interactive} data-testid="detour-step-badge" className="self-start">
-        Step 3 of 5 · interactive
+        <span className="num">Step 3 of 5</span> · interactive
       </Pill>
       <Chip pressed={open} onClick={() => setOpen((o) => !o)} className="self-start text-left">
         {DETOUR_QUESTION}
@@ -195,7 +197,7 @@ function MiniDetour() {
 function MiniCitation() {
   return (
     <p className="relative text-sm text-ink-2">
-      A 1% fall in yield lifts the price more than a 1% rise cuts it. That asymmetry is convexity{" "}
+      A <span className="num">1%</span> fall in yield lifts the price more than a <span className="num">1%</span> rise cuts it. That asymmetry is convexity{" "}
       <CitationPill slide="7.5" anchor="container" />.
     </p>
   );

@@ -32,7 +32,7 @@ export function Chip({
       aria-pressed={pressed}
       className={cn(
         pillBase,
-        "min-h-9 px-3.5 text-sm transition-colors duration-150 ease-out-expo hover:bg-wash",
+        "hit-44 min-h-9 px-3.5 text-sm transition-colors duration-150 ease-out-expo hover:bg-wash",
         pressed ? "border-blue bg-[color-mix(in_oklab,var(--blue)_14%,transparent)] text-ink" : tones[tone],
         className,
       )}
