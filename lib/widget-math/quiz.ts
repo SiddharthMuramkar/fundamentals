@@ -51,6 +51,8 @@ type QuestionBase = {
   slide?: string;
   /** Worked answer shown by `Explain this` after grading. */
   explanation?: string;
+  /** Short name for learner chips ("▸ Explain this: <label>"). */
+  label?: string;
 };
 export type McQuestion = QuestionBase & { kind: "mc"; options: readonly QuizOption[]; key: string };
 export type NumericQuestion = QuestionBase & { kind: "numeric"; unit?: "currency" | "rate"; key: NumericKey };
@@ -162,6 +164,45 @@ export const LESSON_07_PRICING_QUIZ = {
 } as const satisfies QuizProps;
 
 export const QUIZ_DEFAULTS: QuizInputs = { q1: "", q2: "" };
+
+/** Slide 7.9's 2015 BB+ spread (2.75%) on the same 3% 10-year bond: a rating lookup, then pricing. */
+const BB_PLUS_PRICE = bondPrice({ coupon: 0.03, face: 1000, maturity: 10, yield: 0.025 + 0.0275 });
+
+/** Lesson 7 Step `s07-quiz-default`: one risky-bond pricing item with a rating lookup, one on floaters. */
+export const LESSON_07_DEFAULT_QUIZ = {
+  quizId: "s07-quiz-default",
+  scored: false,
+  questions: [
+    {
+      id: "q1",
+      kind: "numeric",
+      unit: "currency",
+      label: "BB+ bond price",
+      prompt:
+        "The 3% annual coupon, 10-year, $1,000 bond is downgraded to BB+. Using a 2.5% risk-free rate and the 2015 default spread for BB+ from Slide 7.9, what is it worth? Answer to the nearest cent.",
+      key: { value: BB_PLUS_PRICE, tol: 0.5 },
+      slide: "7.9",
+      explanation:
+        "Slide 7.9 puts the 2015 BB+ spread at 2.75%, so discount at 2.5% + 2.75% = 5.25%: 30 × PV(A, 10, 5.25%) + 1,000 / 1.0525^10. The market rate never moved; the downgrade alone cut the price (Slide 7.11).",
+    },
+    {
+      id: "q2",
+      kind: "mc",
+      label: "floating rate bonds",
+      prompt: "A floating rate bond resets its coupon to the market interest rate every period. Why should it trade at par?",
+      options: [
+        { id: "a", label: "Its coupon always matches the rate it is discounted at" },
+        { id: "b", label: "It can never default" },
+        { id: "c", label: "Its maturity is always short" },
+        { id: "d", label: "Its price is fixed in the contract" },
+      ],
+      key: "a",
+      slide: "7.12",
+      explanation:
+        "Each reset pays exactly the market rate, so discounting the promised cash flows at that rate gives back the face value. Imperfect resets still keep it much closer to par than a fixed-rate bond (Slide 7.12).",
+    },
+  ],
+} as const satisfies QuizProps;
 
 export const QUIZ_PRESETS = {
   /** Damodaran's own answers: the ranking from Slides 7.6–7.7 and the price Slide 7.10 states. */

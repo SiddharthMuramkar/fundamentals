@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Chip, Frame, Pill, SlideIndexProvider } from "@/components/ui";
 import { SnapshotReadout } from "@/components/tutor/SnapshotReadout";
-import { TurnText } from "@/components/tutor/TurnText";
+import { TranscriptItem, type TranscriptEntry as Item } from "@/components/tutor/Transcript";
 import { useWidgetSnapshot } from "@/components/tutor/useWidgetSnapshot";
 import { BondPricer } from "@/components/widgets/bond-pricer/BondPricer";
 import type { WidgetAction } from "@/components/widgets/types";
@@ -13,7 +13,7 @@ import type { StepTypeGroup } from "@/lib/lessons/steps";
 import type { SlideIndex } from "@/lib/slides/parse";
 import { actionChipText } from "@/lib/tutor/chips";
 import { createScriptedTutor, resolveScriptedTurn } from "@/lib/tutor/scripted";
-import { LESSON_07_DETOURS, LESSON_07_SCRIPT } from "@/lib/tutor/scripts/lesson-07";
+import { LESSON_07_DETOURS, LESSON_07_HERO_SCRIPT as LESSON_07_SCRIPT } from "@/lib/tutor/scripts/lesson-07";
 import type { TutorRequest, TutorTrigger } from "@/lib/tutor/source";
 import {
   BOND_PRICER_DEFAULTS,
@@ -28,10 +28,6 @@ const HERO_STEP = "s07-convexity";
 const DETOUR_ID = "lower-coupon";
 const tutor = createScriptedTutor(LESSON_07_SCRIPT);
 const snapshotFormat = { schema: bondPricerSchema, labels: BOND_PRICER_INPUT_LABELS };
-
-type Item =
-  | { kind: "tutor"; text: string; detour?: boolean }
-  | { kind: "learner"; text: string; detour?: boolean };
 
 const request = (trigger: TutorTrigger, snapshot: TutorRequest["snapshot"]): TutorRequest => ({
   lesson: 7,
@@ -148,34 +144,5 @@ export function HeroWindow({ title, stepGroups, slides }: Props) {
         </Frame>
       </section>
     </SlideIndexProvider>
-  );
-}
-
-function TranscriptItem({ item }: { item: Item }) {
-  if (item.kind === "learner") {
-    return (
-      <p className="flex justify-end">
-        <span
-          className={cn(
-            "rounded-full border px-3 py-1 text-sm",
-            item.detour
-              ? "border-[color-mix(in_oklab,var(--amber)_45%,transparent)] text-amber"
-              : "border-[color-mix(in_oklab,var(--blue)_45%,transparent)] text-ink",
-          )}
-        >
-          {item.text}
-        </span>
-      </p>
-    );
-  }
-  return (
-    <article
-      aria-label={item.detour ? "Detour" : "Tutor turn"}
-      aria-busy={item.text === "" || undefined}
-      className={cn("text-[0.9375rem] leading-relaxed text-ink-2", item.detour && "border-l-2 border-amber pl-3")}
-    >
-      {item.detour ? <span className="mb-1 block text-xs tracking-[0.08em] text-amber uppercase">Detour</span> : null}
-      {item.text === "" ? <span className="text-muted">…</span> : <TurnText text={item.text} />}
-    </article>
   );
 }
