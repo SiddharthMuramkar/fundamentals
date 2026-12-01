@@ -1,3 +1,5 @@
 export * from "./schema";
 export * from "./bond";
 export * from "./bond-pricer";
+export * from "./options";
+export * from "./payoff-diagram";
